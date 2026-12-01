@@ -1,0 +1,7 @@
+# Build outputs (backplane/bios's own .gitignore has the ROM's too)
+*.o
+*.rom
+*.rom.lbl
+build/
+__pycache__/
+.DS_Store
