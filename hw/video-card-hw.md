@@ -451,7 +451,7 @@ The interleave's details, OOLIB's two allocation ranges and the prototype plan a
   note, as for B7; the file stays frozen otherwise).
 - [design.md](design.md#video): "Hardware" names the part, the memory and the outputs; revision 2's "Card memory"
   and MEMSIZE; "Open" under revision 2 closed.
-- [oolib.md](oolib.md): allocation from `$200000–$7FFFFF` as well.
+- [oolib.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oolib.md): allocation from `$200000–$7FFFFF` as well.
 - [ooap-design.md](expansion/ooap-design.md): its FPGA part question, answered (the ECP5, answer 5).
 - The emulator's `VideoCard`: MEMSIZE 128 and 8 MB of card memory.
 - The Technical Reference's chapter 6: the outputs, the connectors and card memory's size.

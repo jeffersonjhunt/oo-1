@@ -3,7 +3,7 @@
 Nov 10, 2026 · @Jefferson
 
 **Status: parked (2026-11-10).** For OO-1 the toolkit is a 6502 library on the existing layers instead
-([../ooui.md](../ooui.md)), and the video card's memory model is changing ([../video-rev2.md](../video-rev2.md)).
+([../ooui.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/ooui.md)), and the video card's memory model is changing ([../video-rev2.md](../video-rev2.md)).
 This plan is kept as the starting point for a GPU on a future machine. It was written against the snooped card
 (command ring in banks 8–B); on a private-memory card the ring would live in card memory instead.
 

@@ -1299,7 +1299,7 @@ Where each line comes from:
 | ROM BIOS | the word after `BACKPLANE BIOS ` in the ROM's copy in RAM block 63, copied into the TPA by function 83's `DM_COPY` (a physical source may be anything) and searched, as OODOS's boot status does | no |
 | OODOS, its BIOS, memory | function 72 (`O_VERSION`) | no |
 | OOLIB's interface | function 80's `FT_INFO` | no |
-| OOUI.BNK | `A:OOUI.BNK`'s record 0: `'OUB'`, the format, the interface version, the blocks ([ooui.md](ooui.md#u3a-ooui-as-a-banked-library)) | no |
+| OOUI.BNK | `A:OOUI.BNK`'s record 0: `'OUB'`, the format, the interface version, the blocks ([ooui.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/ooui.md#u3a-ooui-as-a-banked-library)) | no |
 | Memory free | functions 53 and 57 (`MC_MAX`, then `MC_FREE` at once) | no |
 | Cards | `HW_PROBE` | ID bytes ([answer 1](#the-owners-answers)) |
 | Video | function 83's `DM_INFO` (card memory, the program's pages); `VIDEO_MEMSIZE` agrees | ID, MEMSIZE |
@@ -1424,7 +1424,7 @@ block 1 back. It writes no window itself.
 | D7 | channel 2: `SN_LOAD` 4 KB into the card's RAM (6510 claimed); the 6510 sums it and reports the sum | the sums agree | the sound card's DMA path |
 | **Video** (revision 2) | | | |
 | V1 | ID `$92`; MEMSIZE at least 28 (1.75 MB: the console's and Apple II mode's parts and some of the program's) | | |
-| V2 | the registers a program may write ([oolib.md](oolib.md), "The registers a program may write"): BORDER and layer 1's, with layer 1 off, written and read back, then put back, in one vertical blank | each reads back | a register bit |
+| V2 | the registers a program may write ([oolib.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oolib.md), "The registers a program may write"): BORDER and layer 1's, with layer 1 off, written and read back, then put back, in one vertical blank | each reads back | a register bit |
 | V3 | the beam: LINE goes 0–524 and STATUS's vertical blank comes every 119,437 cycles ± 0.1% | | the card's timing |
 | V4 | slot 1 against the port: a pattern written through slot 1 and read through the port (`DM_VREAD`), and the reverse | they agree | the aperture's or the port's address decode |
 | V5 | past MEMSIZE: the program can't map it, so this is the ROM core's | | |
@@ -2187,7 +2187,7 @@ The changes, beside the random source's (NB9, `$D3` in stage 7, `hwname.s`, the 
 Status: **built** (2026-11-24: the sound device's units S18 and S19, in branch B). Moved from the card's spec and
 build plan as built (hw/future/, removed in the cleanup pass, 2026-11-25); the card is [design.md, "Sound card
 revision 3"](design.md#sound-card-revision-3), stage 10 itself [above](#plan2-card-tests), its tests
-[hw/testing.md](testing.md#sound-card-revision-3s-tests). The ROM drives revision 3 only (the owner's
+[hw/testing.md](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/docs/testing.md#sound-card-revision-3s-tests). The ROM drives revision 3 only (the owner's
 [Q12](design.md#the-drafts-questions-decided)); with any other card QUIET leaves it alone and the splash is silent.
 
 - **QUIET** (Break, BRK, the demo's end, START) is one write of CTRL's RESET, with no record and no wait (the owner's
@@ -2222,7 +2222,7 @@ revision 3"](design.md#sound-card-revision-3), stage 10 itself [above](#plan2-ca
 ## The ROM BIOS 0.23: north bridge revision 4 ##
 
 Status: **built** (2026-11-27: feat/nb-rev4's R1, R3 and R8). The bridge is [design.md, "The north bridge, revision
-4"](design.md#the-north-bridge-revision-4), its tests [hw/testing.md](testing.md#north-bridge-revision-4s-tests).
+4"](design.md#the-north-bridge-revision-4), its tests [hw/testing.md](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/docs/testing.md#north-bridge-revision-4s-tests).
 
 - **The revision.** Stage 7 (`diag22.s`) takes `$D4` exactly; another revision SKIPs, not known to this build.
   `hwname.s` knows `$D4` (`HW_NB_ID4`), and revision 3's `$D3` is gone from the ROM.

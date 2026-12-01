@@ -166,7 +166,7 @@ Checked on 2026-11-07, on main at caeef32:
   c3100b0.
 - [x] Native and WASM builds both build and pass, with minimp3 included
 - [x] A real 44.1 kHz stereo stream runs through emulated DMA from an OODOS program with zero underruns.
-  Proven through OOLIB's sound service, L3's function 82 ([oolib.md](oolib.md), "L3, as built"; checked on
+  Proven through OOLIB's sound service, L3's function 82 ([oolib.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oolib.md), "L3, as built"; checked on
   2026-11-08 on feat/oolib-l3): `test_oodos_sound`'s acceptance case streams 229,376 bytes (1.3 s) of 44.1 kHz
   16-bit stereo raw PCM from a file on B:, an SD drive, through function 82's two buffers of 12 KB, refilled by
   ordinary BDOS reads (function 20, 96 records a call) as OODOS frees them: 19 buffers, 56 pieces of 4 KB by

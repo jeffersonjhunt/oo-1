@@ -5,7 +5,7 @@ Nov 10, 2026 · @Jefferson
 **Status: proposed (2026-11-10).** Decided in discussion: 2 MB of card memory, a 64 KB aperture in four 16 KB
 slots, and no native-mode snooping. The register map is frozen for the work (proposed, owner to confirm), and
 questions 1-6 have proposed defaults. The register details below are **proposed**; mark them that way in
-[design.md](design.md) when it is updated. The UI toolkit that rides on this card is [ooui.md](ooui.md).
+[design.md](design.md) when it is updated. The UI toolkit that rides on this card is [ooui.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/ooui.md).
 
 **Note (B7, proposed, the owner's decision of 2026-11-14).** This file stays frozen: the register map and card
 memory layout below stand unchanged. The bus work (steps B1–B7 in [design.md](design.md#what-steps-b1-b7-change))

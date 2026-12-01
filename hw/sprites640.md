@@ -6,7 +6,7 @@ video card, as an addition that changes nothing any program writes today. This r
 edit, as [video640.md](video640.md) is for layer types 6 and 7. The definition programs and drivers use is the
 Technical Reference's [chapter 6, "Full-resolution sprites"](../docs/oo1-technical-reference/06-video.md#full-resolution-sprites)
 and its register entry [`$C48E` VIDEO_SPRCTL](../docs/oo1-technical-reference/06-video.md#reg-c48e); OOLIB's side
-is in [oolib.md, "Full-resolution sprites, interface version 14"](oolib.md#the-plan).
+is in [oolib.md, "Full-resolution sprites, interface version 14"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oolib.md#the-plan).
 
 #### The owner's decisions ####
 

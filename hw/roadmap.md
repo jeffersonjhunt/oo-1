@@ -35,7 +35,7 @@ A1-A4.*
 - **Decided (the owner, 2026-11-27, "recommendations as listed"):** review round r1's 19 findings on phase 1 were
   fixed as recommended, and the specs' 27 open questions answered as recommended (north-bridge-rev4.md 3,
   clock-8mhz.md 9, the DMA spec 10, the OO-AP's design 5), each recorded in its file's open questions (the DMA
-  spec's, built and removed, in [oodos.md](oodos.md#the-dma-campaigns-decisions)).
+  spec's, built and removed, in [oodos.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#the-dma-campaigns-decisions)).
 
 ## The standing rules this roadmap keeps
 
@@ -58,7 +58,7 @@ A1-A4.*
 |---|---|---|
 | The 8 slots and the clock | `docs/pu-clock` | The 8-slot corrections are re-applied by hand to today's `hw/design.md`, `hw/modules.md` and the Technical Reference's overview. [clock-8mhz.md](clock-8mhz.md) is added: the clock is decided, and the aperture cache and the 3.3 V RAM card are proposed as what 8.18 MHz needs (both decided since, 2026-11-27). `docs/backplane-8-slots` itself isn't merged. |
 | North bridge revision 4 | `docs/pu-nbrev4` | north-bridge-rev4.md (its text in [design.md](design.md#the-north-bridge-revision-4) since stages 1-2 were built): the versions renumbered and the figures checked (the tick is 143 cycles now). Revision 3 is removed, not refused. Stage 3 points at the DMA spec. |
-| The DMA spec | `docs/pu-dma` | hw/future's DMA spec (built and removed: [design.md](design.md#the-dma-controller-revision-3) and [oodos.md](oodos.md#the-transfer-framework) carry its text), new: revision 3's registers, WIDE per card, the framework (`DM_MOVE`), units M1-M13, tests, risks and open questions. |
+| The DMA spec | `docs/pu-dma` | hw/future's DMA spec (built and removed: [design.md](design.md#the-dma-controller-revision-3) and [oodos.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#the-transfer-framework) carry its text), new: revision 3's registers, WIDE per card, the framework (`DM_MOVE`), units M1-M13, tests, risks and open questions. |
 | The OO-AP | `docs/pu-ooap` | [ooap-design.md](expansion/ooap-design.md) and its emulator spec, on the new bus: ID 5, DMA by module ID, /WAIT, 8.18 MHz, 5 V. The card's own design is unchanged. |
 
 Then: one review round, the owner's triage, and the merge into main on the owner's word.
@@ -69,8 +69,8 @@ The order matters. Freed memory comes first, then the DMA work that spends it, t
 
 1. **T1: test_bios's key sampling** (S). **DONE 2026-11-27** (fix/key-sampling, merged). It removes the "ROM code only at the end" trap before the BIOS work below.
 2. **OODOS's subsystems: drivers out of resident memory** **DONE 2026-11-27** (OODOS 0.19, main 11aa0670). (M-L; decided with the owner, 2026-11-27, from
-   [roadmap-memory.md](roadmap-memory.md)). **DONE 2026-11-27** (feat/subsystems, OODOS 0.19, OOLIB interface 19:
-   functions 51, 82 and 83 no longer reach blocks 58-63; [hw/oodos.md](oodos.md#oodos-019-the-subsystems-step)).
+   [roadmap-memory.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/roadmap-memory.md)). **DONE 2026-11-27** (feat/subsystems, OODOS 0.19, OOLIB interface 19:
+   functions 51, 82 and 83 no longer reach blocks 58-63; [hw/oodos.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#oodos-019-the-subsystems-step)).
    As planned below. Today block 60 has 285 bytes free, block 61 788, block 62 192 and
    common memory 61. This step frees about 19 KB, and changes no program interface.
    1. **The driver-block mechanism, with the Disk II first.** The helpers that name block 61 today (`CALL61`,
@@ -87,7 +87,7 @@ The order matters. Freed memory comes first, then the DMA work that spends it, t
      option, and native O:/P: stay.
 3. **A3, stages 1-2: the north bridge keeps time and switches the windows on interrupt entry** (M-L). **DONE
    2026-11-27** (feat/nb-rev4, OODOS 0.20, ROM BIOS 0.23, OOLIB interface 20, north bridge `$D4`;
-   [design.md](design.md#the-north-bridge-revision-4), [hw/oodos.md](oodos.md#oodos-020-north-bridge-revision-4)). With no hook and no
+   [design.md](design.md#the-north-bridge-revision-4), [hw/oodos.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#oodos-020-north-bridge-revision-4)). With no hook and no
    layout-2 area there is no tick interrupt at all; a layout-2 tick is 153 cycles (242 before), a frame 192 (231).
    - With no event area or a layout-1 area open, it gains the tick's share of the CPU: about 2% at 7.16 MHz, 1.7%
      at 8.18 MHz (2.6% and 2.3% with layout 1). Layout 2 keeps its 1 kHz software tick for the joysticks, about 45
@@ -100,8 +100,8 @@ The order matters. Freed memory comes first, then the DMA work that spends it, t
    - No program interface changes: the event area's layout and the hook rules stay.
 4. **The DMA campaign: A1, A2, and A3's stage 3** (L). **DONE 2026-11-28:** branch (a) DMA revision 3 and WIDE (OODOS 0.21, ROM BIOS 0.24, main 13ed7617); branch (b) DM_MOVE (OODOS 0.22, interface 21, main adcfda6d). Left: the SD card's word port (M6), its own branch. This is one campaign, because all three change the same
    controller and the same OODOS code. *Built (2026-11-27/28), but the SD card's word port: branch (a), DMA
-   revision 3 and WIDE (OODOS 0.21, BIOS 0.24: [oodos.md](oodos.md#oodos-021-dma-revision-3-and-wide)); branch
-   (b), the transfer framework (OODOS 0.22, interface 21: [oodos.md](oodos.md#oodos-022-the-transfer-framework)).
+   revision 3 and WIDE (OODOS 0.21, BIOS 0.24: [oodos.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#oodos-021-dma-revision-3-and-wide)); branch
+   (b), the transfer framework (OODOS 0.22, interface 21: [oodos.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#oodos-022-the-transfer-framework)).
    The SD card's word port (the spec's M6) is a short branch of its own, once the RP2350 card's port is designed;
    channel 0 stays `$07` until then.*
    - **DMA revision 3** on the CPU card: a register block per channel, the SELECT rule retired, and the SELECT
@@ -120,7 +120,7 @@ The order matters. Freed memory comes first, then the DMA work that spends it, t
 5. **H1 + O9: the TL16C552A model and AUX:'s back end on it** (M-L). Then the 6551 stand-in and its tests go.
    **DONE 2026-11-28** on `feat/tl16c552a` (ROM BIOS 0.25, OODOS 0.23, OOLIB interface 22): the chip and the card
    modelled, the backplane switched, COM1's FIFO and RTS/CTS, soft baud, COM2 (TTY2), function 85 laid out afresh,
-   LST: on the LPT ([oodos.md, "OODOS 0.23"](oodos.md#oodos-023-the-tl16c552a)).
+   LST: on the LPT ([oodos.md, "OODOS 0.23"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#oodos-023-the-tl16c552a)).
 6. **The clock, 8.18 MHz (decided).** First make it one constant: the emulator's devices have twelve copies of
    7,159,090 (ten `NATIVE_HZ`, `tl16c552a.h`'s `UartChannel::CPU_HZ`, which replaced `acia6551.h`'s, and
    `disk2_card.h`'s `cpu_hz_` member), and more in the
@@ -132,7 +132,7 @@ The order matters. Freed memory comes first, then the DMA work that spends it, t
    **DONE 2026-11-28** on `feat/clock-818` (ROM BIOS 0.26, OODOS 0.24, OOLIB interface 23): one constant each side
    (`oo1_clock.h`; `HZ` in backplane.inc; the page's `NATIVE_HZ`), guarded by test_clock and test_clock_literals;
    native mode at 8,181,818 Hz; `FT_INFO`'s +5-8 the clock; the budgets re-pinned once (no instruction-cycle figure
-   moved); O6 re-measured; TURBO reserved for 10.23 MHz ([oodos.md, "OODOS 0.24"](oodos.md#oodos-024-the-818-mhz-clock)).
+   moved); O6 re-measured; TURBO reserved for 10.23 MHz ([oodos.md, "OODOS 0.24"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#oodos-024-the-818-mhz-clock)).
    Left after it: the TL16C552A's `set_cpu_hz` (a small follow-up, the owner's answer 5); TBSUB's 8,182 against the
    design's 0-8,181 ([clock-8mhz.md](clock-8mhz.md#open-questions), question 6).
 7. **O2: the interface audit** (M), last, over what the steps above produced.
@@ -163,7 +163,7 @@ These overlap phase 3.
 - The release.
 
 *Built 2026-11-30 on `feat/oodos-1-0` (the owner's answers Q1-Q8, "as recommended";
-[hw/oodos.md, "OODOS 1.0"](oodos.md#oodos-10-the-interfaces-frozen)): OODOS 1.0 and function 72's BIOS interface
+[hw/oodos.md, "OODOS 1.0"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#oodos-10-the-interfaces-frozen)): OODOS 1.0 and function 72's BIOS interface
 1.0 (OOLIB 24, `UI_IFACE` 3, ROM BIOS 0.26 unchanged); AGENTS.md's freeze, dated 2026-11-30; the demo card, with
 GW-BASIC and its programs, is the 1.0 card; the key strip (F1-F10 and Ins, on Display; Ctrl+F6 leaves the screen
 there); the credits and licenses.txt; the GW-BASIC smoke test. The release (R6) follows the merge.*
@@ -212,7 +212,7 @@ O8 (resident memory) limits all of it.
 5. The RP2350 firmware.
 6. The bus spy.
 7. An option: a smart native mode on the Disk II card (an RP2350 doing the encoding, Apple mode still
-   the exact clone); see [roadmap-memory.md](roadmap-memory.md).
+   the exact clone); see [roadmap-memory.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/roadmap-memory.md).
 8. The first-board campaign.
 
 ## Phase 8: the long horizon

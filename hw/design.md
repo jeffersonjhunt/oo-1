@@ -116,7 +116,7 @@ the north bridge) and a DMA grant both see them; RDY stays for the DMA controlle
 ([wait states](#wait-states-and-the-read-budget)).
 
 **Real-time clock (decided 2026-10-26): a DS3231 on the CPU card,** with a CR2032 to keep time with the power off.
-OODOS's date stamps need it ([oodos.md](oodos.md#real-time-clock)). **Decided (2026-10-26): the north bridge owns
+OODOS's date stamps need it ([oodos.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#real-time-clock)). **Decided (2026-10-26): the north bridge owns
 it.** The bridge talks I²C to it and keeps the time in its own registers (RTCCTL and SEC–YEAR, below), so software
 never drives I²C; the DS3231's SQW, at 1 Hz, tells the bridge when to read the time again and can interrupt as the
 north bridge's ID `0xD`.
@@ -361,8 +361,8 @@ units N1-N23); the hardware is proposed. Revision 3 is revision 2's bridge with 
 1 kHz tick and a millisecond counter of the bridge's own), the random source (an ATECC608B on its I²C bus) and the
 common hole (`$F800-$FFFF` one RAM block's whatever W3 holds). This section is the design record, moved here from
 the two specs that proposed it (hw/future/north-bridge-rev3.md and hw/future/random-source.md, removed as built);
-OODOS's side is [hw/oodos.md, "OODOS 0.16"](oodos.md#oodos-016-north-bridge-revision-3), the ROM's
-[hw/diag.md](diag.md#the-rom-bios-020-north-bridge-revision-3), the tests [hw/testing.md](testing.md#north-bridge-revision-3s-tests).
+OODOS's side is [hw/oodos.md, "OODOS 0.16"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#oodos-016-north-bridge-revision-3), the ROM's
+[hw/diag.md](diag.md#the-rom-bios-020-north-bridge-revision-3), the tests [hw/testing.md](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/docs/testing.md#north-bridge-revision-3s-tests).
 
 #### What revision 3 adds ####
 
@@ -378,7 +378,7 @@ OODOS's side is [hw/oodos.md, "OODOS 0.16"](oodos.md#oodos-016-north-bridge-revi
 Software uses any revision 3 register only after reading NB_ID as `$D3`: on `$D1` and `$D2` the new offsets read
 `$FF` and drop writes. A write is harmless anywhere, so the BIOS's Break may write TBCTL without the check. The ROM
 BIOS still runs on all three revisions; OODOS 0.16 reads NB_ID once, at cold boot, and runs only on `$D3`
-([below](oodos.md#revision-3-required)).
+([below](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#revision-3-required)).
 
 #### Why the timebase moved to the bridge ####
 
@@ -443,13 +443,13 @@ and goes round after 2³² ms: 49 days, 17 hours, 2 minutes and 47.296 seconds.
 **The latch.** Reading MS0 copies MS0-MS3 and TBSUB into a latch, and MS1-MS3, TBSUBL and TBSUBH read the latch,
 so the four bytes belong to one moment: read MS0 first. A later read of MS0 takes a new latch, so **a multi-byte
 read must not be interrupted by another reader**: OODOS reads all four with interrupts off outside its handlers
-([below](oodos.md#the-counter-in-oodos)). A debugger's `peek()` takes no latch.
+([below](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#the-counter-in-oodos)). A debugger's `peek()` takes no latch.
 
 **TBSUB** is how far into the current millisecond the latch was taken, in native cycles since the tick (the clock's
 question 6, decided with revision 4): 0-8,181 at 8.18 MHz, 0-7,159 at 7.16 MHz, where it was the divider's count of
 OSC clocks since the last tick, halved. The emulator gives OSC clocks since the tick × 4 ÷ 7, 0-8,182: its highest
 reading, in the cycle holding the next tick, is one more than a counter of native cycles would show. It is for OODOS's debug build, which times hooks by it in place of
-timer 1 ([below](oodos.md#the-debug-builds-hook-costs)).
+timer 1 ([below](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#the-debug-builds-hook-costs)).
 
 ##### The time to the millisecond #####
 
@@ -481,7 +481,7 @@ timer 1 ([below](oodos.md#the-debug-builds-hook-costs)).
 
 ##### The 1 Hz TICK #####
 
-**Decided (the owner, 2026-11-21: [Q2](oodos.md#revision-3s-questions)): the interrupt is dropped.** On revision 3, RTCCTL's TIE reads 0 and writes to it
+**Decided (the owner, 2026-11-21: [Q2](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#revision-3s-questions)): the interrupt is dropped.** On revision 3, RTCCTL's TIE reads 0 and writes to it
 are ignored; TICK can't interrupt. TICK itself stays, set at each second's read and cleared by writing 1, and ALARM
 stays: both are flags to poll. The ROM's launcher counts its 5-second prompt by polling TICK (`diag23.s`), which
 needs the flag, not the interrupt.
@@ -523,7 +523,7 @@ Offsets from `$C680`. The table is revision 3's whole map: revision 2's register
 
 - **Power-on.** The bridge holds /RESET until its set-up is done: the DS3231's, then the random source's (about
   31 ms). The divider and the counter are held at 0 meanwhile and start at the release. (The wording follows the
-  random source's correction, [its Q2](oodos.md#the-random-sources-questions): the bridge orders its own power-on; the
+  random source's correction, [its Q2](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#the-random-sources-questions): the bridge orders its own power-on; the
   DS3231's RST doesn't gate I²C.)
 - **Any reset** clears MSF, OVR and MSIE, so no tick interrupts until software turns MSIE on. A hard reset clears
   the counter; a /RESET pulse doesn't.
@@ -643,7 +643,7 @@ macrocells, small beside the random source's engine and the timebase.
 |---|---|---|
 | The source | one: an ATECC608B. No LFSR, no software generator in OODOS or OOLIB | **Decided** |
 | Where | on every CPU card, beside the DS3231, on the north bridge's I²C bus | **Decided** |
-| The part | a factory-locked Trust Platform variant. **ATECC608B-TNGTLSS** (Trust&GO TLS), 7-bit address `$35` | **Decided** (the owner, 2026-11-21: [Q1](oodos.md#the-random-sources-questions)) |
+| The part | a factory-locked Trust Platform variant. **ATECC608B-TNGTLSS** (Trust&GO TLS), 7-bit address `$35` | **Decided** (the owner, 2026-11-21: [Q1](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#the-random-sources-questions)) |
 | Not the 608A | the 608A can disturb a shared bus at low clock rates, and its timing differs; the bill of materials says 608B | Proposed |
 | Who drives it | the north bridge, revision 3 (`$D3`): wake, the fixed Random command, polling, the read, the CRC check, sleep | **Decided** (the bridge); the sequence Proposed |
 | Software's view | a 32-byte pool behind three registers, RNGST, RNGCNT and RNGDATA at `$19-$1B` | Proposed |
@@ -676,7 +676,7 @@ zone locked (**Decided**). Its pins: 4 ground, 5 SDA, 6 SCL, 8 VCC; 1-3 and 7 no
 2.0-5.5 V, so it runs from the CPU card's logic supply. A 0.1 µF ceramic capacitor at pin 8 is the board's usual
 practice (the documents read don't give a value).
 
-**Which variant (Proposed, [Q1](oodos.md#the-random-sources-questions)).** Microchip sells three provisioned flows; each fixes the address:
+**Which variant (Proposed, [Q1](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#the-random-sources-questions)).** Microchip sells three provisioned flows; each fixes the address:
 
 | Variant | Ordering (SOIC) | 7-bit address | What it takes to buy |
 |---|---|---|---|
@@ -769,7 +769,7 @@ parts). The first instruction finds RNGST valid and, on a good board, 32 bytes w
 The bridge, not the DS3231's RST, sets the order. The DS3231's data sheet says its RST doesn't affect its I²C
 interface, and that RST's 250 ms hold is skipped when its oscillator isn't running. So the bus isn't free because
 the clock is in reset; it is ordered because the bridge does one thing at a time
-([Q2](oodos.md#the-random-sources-questions): the wording in "Real-time clock" needs the same correction).
+([Q2](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#the-random-sources-questions): the wording in "Real-time clock" needs the same correction).
 
 A hard reset that isn't a power-on doesn't set the chip up again and keeps the pool, as it keeps the clock's state.
 
@@ -868,7 +868,7 @@ says whether this spec differs from the plan.
 | Unlocked Random | a fixed test pattern | a fixed pattern that never changes (Microchip); its bytes, `$FF $FF $00 $00` repeated, only from a third-party driver | [S5](#sources) `test_atcacert_host_hw.c`; [S7](#sources) | no; the bytes **unverified** by Microchip |
 | Which lock Random needs | config only, or data too? | the configuration zone only | [S5](#sources) `test_atcacert_host_hw.c` (gates on the config lock alone) | settled |
 | Power-up | ≈ 1 ms, inside 250 ms | tPU at least 100 µs; longer with power-on self test, which is off on Trust&GO and TrustFLEX | [S1](#sources) table 2-2; [S2](#sources), [S3](#sources) 5.1.7 | no |
-| DS3231 during RST | ignores I²C | RST doesn't affect its I²C; tREC 250-300 ms, skipped if the oscillator isn't running | [S6](#sources) electrical table, note 13 | **yes:** the bridge orders power-on ([Q2](oodos.md#the-random-sources-questions)) |
+| DS3231 during RST | ignores I²C | RST doesn't affect its I²C; tREC 250-300 ms, skipped if the oscillator isn't running | [S6](#sources) electrical table, note 13 | **yes:** the bridge orders power-on ([Q2](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#the-random-sources-questions)) |
 | Wake disturbing the DS3231 | believed harmless | the wake is a well-formed transaction to address 0 (general call), which the DS3231's sheet doesn't list; it acknowledges only its own address, so it ignores it | [S6](#sources) I²C section; [S2](#sources) 7.1 | settled by inference, not by a statement |
 | Slow traffic waking the chip | — | traffic below ≈ 300 kHz can wake the 608B; the sheets advise sleep or idle after | [S2](#sources) 7.1 | **yes:** 400 kHz except the wake byte |
 | 608A on a shared bus | — | the 608B fixes bus contention at low clock rates with several devices | [S1](#sources) 4.1 | **yes:** 608B only |
@@ -904,7 +904,7 @@ says whether this spec differs from the plan.
 #### Revision 3 in the emulator ####
 
 - **The bridge, revision 3** (with the random source's: `revision=1|2|3`, default 3, ID `$D3`;
-  [backplane_bridge.h](../emulator/components/devices/include/backplane_bridge.h)): the divider in OSC clocks,
+  [backplane_bridge.h](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/components/devices/include/backplane_bridge.h)): the divider in OSC clocks,
   native cycles × 2, Apple II mode's by its 912 clocks in 65 cycles; the k-th tick at ⌊157,500 k / 11⌋; `tick()`
   steps to the next tick's exact cycle, as it steps to the DS3231's edges, so MSF lands on its cycle and DMA cycles
   count; MS, OVR, MSIE, the latches; MSS with R moved when a Refresh lands, its 1.1 s SYNC timeout; TIE reading 0;
@@ -962,11 +962,11 @@ Status: **built in the emulator** (OODOS 0.20, the ROM BIOS 0.23, OOLIB interfac
 revision 3: the ROM, OODOS and the emulator know `$D4` only, and revision 3's support is gone (no version gate:
 nothing refuses an older bridge, there being none). This section is the design record, moved here from the spec
 that proposed it (hw/future/north-bridge-rev4.md, removed as built); OODOS's side is
-[hw/oodos.md, "OODOS 0.20"](oodos.md#oodos-020-north-bridge-revision-4), the ROM's
+[hw/oodos.md, "OODOS 0.20"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#oodos-020-north-bridge-revision-4), the ROM's
 [hw/diag.md](diag.md#the-rom-bios-023-north-bridge-revision-4), the tests
-[hw/testing.md](testing.md#north-bridge-revision-4s-tests). Stage 3 (DMA revision 3's register map) is the DMA
+[hw/testing.md](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/docs/testing.md#north-bridge-revision-4s-tests). Stage 3 (DMA revision 3's register map) is the DMA
 campaign's (its register map built in OODOS 0.21, [the DMA controller, revision 3](#the-dma-controller-revision-3);
-its transfer framework in OODOS 0.22, [oodos.md](oodos.md#the-transfer-framework)); stage 4, vectored IRQs, is deferred to the 65816.
+its transfer framework in OODOS 0.22, [oodos.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#the-transfer-framework)); stage 4, vectored IRQs, is deferred to the 65816.
 
 #### Why revision 4 ####
 
@@ -1130,7 +1130,7 @@ with up to 16 MB, so the reasoning isn't lost.
   registers widen. A 65C816 can also reach memory directly by its 24-bit addresses, so much code would need no
   window at all.
 - **Software is partly ready.**
-  - Programs keep the 65C816 rules ([hw/oodos.md](oodos.md#rules-for-programs-the-65c816)), so they run unchanged
+  - Programs keep the 65C816 rules ([hw/oodos.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#rules-for-programs-the-65c816)), so they run unchanged
     on it.
   - Some interfaces already carry three-byte addresses: `DM_COPY`, and card addresses.
   - What doesn't fit 16 MB: block numbers are 6 bits throughout (the allocator, function 55, FARCALL, OOLIB's
@@ -1251,7 +1251,7 @@ with up to 16 MB, so the reasoning isn't lost.
 - Loading programs straight into RAM.
 - Automated hardware tests. The ESP32 loads a test, runs it, and captures the bus trace. The trace is compared
   with the emulator's using `tools/trace_diff.py`, in the format defined by
-  [emulator/docs/BUS_TRACE.md](../emulator/docs/BUS_TRACE.md).
+  [emulator/docs/BUS_TRACE.md](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/docs/BUS_TRACE.md).
 
 **Hardware it needs.** The bus spy card becomes able to drive the bus:
 
@@ -1779,7 +1779,7 @@ The owner's answers to the draft's first questions, in the owner's words where g
   firmware at every boot when it can live on the device's own storage; updates through OODOS (`SN_FIRMWARE`,
   `SNDFW.COM`) are simply a feature, not a rule against OODOS ever sending the card code.
 - **GW-BASIC's voice:** "a tone generator, as long as it doesn't add complexity"
-  ([hw/oodos.md, GW-BASIC](oodos.md#gw-basic)).
+  ([hw/oodos.md, GW-BASIC](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#gw-basic)).
 - **No card:** "no sound, not even a beep."
 - **Bare metal:** the card's command records documented as its interface; BIOS entry points for BEEP and STOP-ALL
   ([Bare metal](#bare-metal)).
@@ -1824,7 +1824,7 @@ decision; where the build later changed it, the note says so.
 - **Q6.** **The mailbox's leftovers:** `EK_SOUND`'s mailbox meaning, `EV_SMBOX`, `EV_SMMS`, `EV_SMCNT` and
   `ES_NOQUEUE` retired with `SN_SEND` (their bytes reserved, 0), and the tune's and music's status given new bytes
   (+116–123), not the old ones. (+108–112 later took the stream's last NEED: [the event
-  area](oodos.md#function-82-one-clean-table).)
+  area](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#function-82-one-clean-table).)
 - **Q7.** **The `MU_` calls** kept, rebuilt on note blocks, so programs and tests that use them carry over; the
   driver itself retired.
 - **Q8.** **The note block's units:** lengths and gate times in µs, 32 bits; frequencies as Hz × 16 in 24 bits, or a
@@ -1858,7 +1858,7 @@ QSPI PSRAM on its second chip-select ([An example build](#an-example-build)).
   `$04`; a rest entry of 5 bytes.
 - Added: `SN_REFUSED`, A = `$FD` and X = the card's error, when the card refuses a command.
 - "Notes waiting" leaves out the note sounding; branch C checked GW-BASIC's PLAY(n) against the IBM manual (the
-  manual is silent; GW-BASIC counts the one sounding itself: [hw/oodos.md](oodos.md#gw-basic)).
+  manual is silent; GW-BASIC counts the one sounding itself: [hw/oodos.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#gw-basic)).
 
 #### The owner's rulings on the build (2026-11-23) ####
 
@@ -1892,15 +1892,15 @@ The owner's answers to the build plan's questions: "recommendations as listed, w
 ### Sound card revision 3 ###
 
 Status: **built in the emulator** (2026-11-24: OODOS 0.17, OOLIB interface 18, ROM BIOS 0.21, the card's firmware
-1.0; [hw/oodos.md, "Sound card revision 3, as built"](oodos.md#sound-card-revision-3-as-built) has the units); the hardware is
+1.0; [hw/oodos.md, "Sound card revision 3, as built"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#sound-card-revision-3-as-built) has the units); the hardware is
 proposed, as a spec the part meets. This section is the design record, moved here from the card's spec
 (hw/future/sound-device.md, removed in the cleanup pass, 2026-11-25). OODOS's side is [hw/oodos.md, "OODOS
-0.17"](oodos.md#oodos-017-sound-card-revision-3), OOLIB's [hw/oolib.md, "Sound"](oolib.md#sound), the ROM's
-[hw/diag.md](diag.md#the-rom-bios-021-sound-card-revision-3), the tests [hw/testing.md](testing.md#sound-card-revision-3s-tests).
+0.17"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#oodos-017-sound-card-revision-3), OOLIB's [hw/oolib.md, "Sound"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oolib.md#sound), the ROM's
+[hw/diag.md](diag.md#the-rom-bios-021-sound-card-revision-3), the tests [hw/testing.md](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/docs/testing.md#sound-card-revision-3s-tests).
 The Technical Reference's [chapter 7](../docs/oo1-technical-reference/07-sound.md) has the registers, the commands,
 the events and the errors; the Programmer's Guide's [function
-82](../docs/oodos-programmers-guide/07-function-reference.md#bdos-82) and [chapter
-8](../docs/oodos-programmers-guide/08-game-services.md#sound) what a program sees.
+82](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/07-function-reference.md#bdos-82) and [chapter
+8](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/08-game-services.md#sound) what a program sees.
 
 #### What revision 3 is ####
 
@@ -2203,7 +2203,7 @@ send a load and the play after it without waiting for a reply.
 
 - **A SID effect** is a short table of steps: each step a length in ms, the waveform's bits, a frequency, a pulse
   width, AD and SR, a gate, and optional linear sweeps of the frequency and the pulse width over the step. It is our
-  own format (OOLIB's [question 5](oolib.md#open-questions) answered so; [Q9](#the-drafts-questions-decided)).
+  own format (OOLIB's [question 5](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oolib.md#open-questions) answered so; [Q9](#the-drafts-questions-decided)).
 - **A sample effect** names a sample slot, its pitch (a rate or a note), its loop, an envelope (attack, hold, release
   in ms) and its oscillator mode.
 - **Voices** are given by the voice manager ([below](#how-the-firmware-shares-the-chips)). Events: `VOICE_DONE`
@@ -2467,7 +2467,7 @@ is buffered, underruns reported (decided). The rules:
   frames' bitrate), or at STREAM_END, whichever comes first.
 - **The low-water mark.** Below 1 s buffered, NEED carries an urgent flag, which OODOS passes on, so a player can put
   its disk reads ahead of its drawing (the event area's `EV_SNEED` and `EV_SBUFMS`, `SN_STATUS`'s +15 and +16-19:
-  the stream playing's last NEED; [function 82](oodos.md#function-82-one-clean-table)).
+  the stream playing's last NEED; [function 82](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#function-82-one-clean-table)).
 - **Underrun.** The ring empty with no STREAM_END: silence, and an `UNDERRUN` event (the stream, the frame position,
   the count). Data again plays from the next frame due, with no new prebuffer. An `UNDERRUN_END` event says when
   sound came back, and the count is in STREAM_STATUS.
@@ -2565,7 +2565,7 @@ the diagnostics' 6510 program (`card6510.s`).
 
 #### Under OODOS (OODOS 0.17, OOLIB interface 18) ####
 
-OODOS drives the card itself (`oodos/sys/sound.s`, in block 61; [hw/oodos.md](oodos.md#oodos-017-sound-card-revision-3)):
+OODOS drives the card itself (`oodos/sys/sound.s`, in block 61; [hw/oodos.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#oodos-017-sound-card-revision-3)):
 
 - **Records** go to CMD whole with interrupts off, so a program's and the interrupt handler's never mix. A function
   82 call waits for its own REPLY (its tag, 1–127) by reading EVT itself, with the card's interrupt off meanwhile,
@@ -2662,7 +2662,7 @@ drive" below.)*
       card is still the native machine's own storage (about 7 MB/s against the floppy's 30 KB/s), and mounts
       the same images as files.
     - It remains the exception to the rule that I/O supports DMA.
-    - The emulator does it (2026-11-05, OODOS phase 6a, [oodos.md](oodos.md#the-plan-phase-6)): the
+    - The emulator does it (2026-11-05, OODOS phase 6a, [oodos.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#the-plan-phase-6)): the
       switches in native mode, the sequencer two steps every seven CPU cycles. Found there: a write loads
       its byte with Q6 on for a whole loop of the sequencer's eight steps (28 cycles) before Q6 off, as the
       Apple's STA then ORA do in their 4 cycles; one step's worth misses the load. A byte a cycle late (225)
@@ -3027,7 +3027,7 @@ ports added 2026-10-30, [below](#the-via-and-the-joystick-ports)). *Built in the
 - **Under OODOS** (0.15 on) the line's receive is interrupt-driven into a ring a port (COM1's at block 31 `$0D00`,
   `$0E00` COM2's), on the TL16C552A since OODOS 0.23: the FIFOs at the trigger of 8 with the timeout, RTS/CTS
   driven by OODOS (the chip has no automatic flow control) ([oodos.md, "OODOS 0.23: the
-  TL16C552A"](oodos.md#oodos-023-the-tl16c552a)).
+  TL16C552A"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#oodos-023-the-tl16c552a)).
 
 **Serial card registers (decided)** (`$C300–$C37F`). The 552A's own registers are mapped directly in PC order, so
 16550 and LPT driver code needs only its base addresses changed.
@@ -3078,7 +3078,7 @@ ports added 2026-10-30, [below](#the-via-and-the-joystick-ports)). *Built in the
 interrupt at any rate, and two digital joystick ports for native games.
 
 **Why.** Without it, the only time sources are the video card's vertical blank (60 Hz) and scan-line interrupts and
-the DS3231's 1 Hz tick ([oolib.md](oolib.md), open question 7). The Apple-style game port stays on the USB card: IIe
+the DS3231's 1 Hz tick ([oolib.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oolib.md), open question 7). The Apple-style game port stays on the USB card: IIe
 software reads it a bit an address, merged with the Open and Closed Apple keys, and the RP2350 times its 558
 paddles; the VIA's ports are native only.
 
@@ -3127,7 +3127,7 @@ an LCD, a sensor, a second keyboard or anything a hobbyist builds, as on the C64
 **Timers.** Both count PHI2, 8.18 MHz (7.16 MHz before OODOS 0.24).
 - **Timer 1** is the program's under OODOS 0.16, polled: one-shot or free-running, and PB7 as a square wave
   (OODOS's tick is north bridge revision 3's, [the timebase](#the-timebase); IER stays OODOS's). From OOLIB's L1 to
-  OODOS 0.15 it was OODOS's system tick, free-running at 1 kHz, a latch of 7,157 ([oolib.md](oolib.md)).
+  OODOS 0.15 it was OODOS's system tick, free-running at 1 kHz, a latch of 7,157 ([oolib.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oolib.md)).
 - **Timer 2** is the program's: a one-shot delay, or a count of pulses on PB6.
 
 **In Apple mode** the VIA is hidden with the rest of the card, its timers' interrupts are never seen (IRQL is
@@ -3575,8 +3575,8 @@ version (function 80's `FT_INFO`) goes up with them. Every existing call keeps i
 
 **Built (OODOS 0.21, ROM BIOS 0.24, 2026-11-27; branch feat/dma-rev3): revision 3's map**, from
 the DMA campaign's spec's option A, decided by the owner on 2026-11-27 (the spec removed as built: its framework is
-[oodos.md, "The transfer framework"](oodos.md#the-transfer-framework), its decisions
-[there](oodos.md#the-dma-campaigns-decisions)). Its ID byte is `$83`.
+[oodos.md, "The transfer framework"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#the-transfer-framework), its decisions
+[there](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#the-dma-campaigns-decisions)). Its ID byte is `$83`.
 Revision 2's layout (decided 2026-11-14, built in B2: one channel window, which CONTROL's SELECT pointed at a
 channel, and the shared registers beside it) is retired with its SELECT rule; it replaced revision 1's
 ([DMA registers](#dma-registers-revision-1-dropped-in-b2)), and the emulator dropped revision 1 when B2 landed
@@ -3711,7 +3711,7 @@ let go.
 - **A card that takes only bytes** must not have WIDE set on its channel: each card's documentation says its data
   register's width. Given WIDE anyway, the bus does what it would: the card's register moves once a grant, on
   D0–D7; D8–D15 float `$FF` to memory, and the odd byte from memory is lost.
-- **In use since OODOS 0.21** (the DMA campaign's A2, [oodos.md, "OODOS 0.21"](oodos.md#oodos-021-dma-revision-3-and-wide)): OODOS's warm boot
+- **In use since OODOS 0.21** (the DMA campaign's A2, [oodos.md, "OODOS 0.21"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#oodos-021-dma-revision-3-and-wide)): OODOS's warm boot
   sets channel 1's CARD `$19` (the video port), channel 2's `$1A` (the sound card's DATA) and channel 3's `$18`
   (memory to memory); channel 0 stays `$07` until the SD card has a word port. The BIOS sets WIDE nowhere.
 - **The piece rule** (decided with the campaign): a piece is sized by the cycles it holds the CPU, not its bytes. A
@@ -3992,7 +3992,7 @@ source changed, and the suites pass with only the thirteen expectations below ch
   even when its low 20 bits do (the owner's answer). LADDR and the lights show A0–A19.
 - **The bus trace** stays at version 1. Its address field is at least five hex digits, so a 24-bit address shows six.
   `tools/trace_diff.py` takes five or six digits and compares addresses as numbers
-  ([BUS_TRACE.md](../emulator/docs/BUS_TRACE.md)). The WebUI's trace rows carry A0–A23.
+  ([BUS_TRACE.md](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/docs/BUS_TRACE.md)). The WebUI's trace rows carry A0–A23.
 - **The thirteen expectations changed, as the owner approved:**
   - `test_decoder`'s two range checks (past A23, past the I/O space) and its flash address (`0xF00010`);
   - `test_machine`'s refused range, now `ram 0-1000000` (seven digits, past A23): six-digit addresses are valid;
@@ -4120,7 +4120,7 @@ OOLIB's, FARCALL, the BIOS's jump table and OOUI's are as they were; the control
   `c4ad400` and after: `DM_LOAD` of 64 KB 114,568 and 114,761 cycles (the bound 179,000); the load beside a stream
   117,113 and 117,410, no underrun; channel 2's first terminal count 689 and 688 cycles (the bound 1,000); every
   underrun count 0; the tick 234; PIP's 36 KB and a scrolling screen lose no tick. The frame costs:
-  [oolib.md](oolib.md#the-plan).
+  [oolib.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oolib.md#the-plan).
 - **Room:** ROM block 22 13,723 bytes (2,661 free), 21 8,236, 23 8,211, block 31's code to `$E407`; OODOS block 61's
   code to `$B74C` (+68), block 62's resident part to `$F5F0` (+19).
 - **The expectations changed, as the owner approved them with the plan** (every other expectation held):
@@ -4146,8 +4146,8 @@ OOLIB's, FARCALL, the BIOS's jump table and OOUI's are as they were; the control
   memory to memory works on any channel (corrected 2026-11-15, the owner's answer 4: the plan had named D2).
 - **The books:** the Technical Reference's chapters 1–15 where they named revision 1, DRQn and /DACKn, channels by
   number for a card, or the north bridge's wait states; the Programmer's Guide's function 75 and cost figures; the
-  User's Guide's SYSINFO sample; [diag.md](diag.md#b2-dma-revision-2), [oolib.md](oolib.md#the-plan),
-  [oodos.md](oodos.md) (function 75), and `emulator/docs/` (EMULATOR_PLAN.md, BUS_TRACE.md).
+  User's Guide's SYSINFO sample; [diag.md](diag.md#b2-dma-revision-2), [oolib.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oolib.md#the-plan),
+  [oodos.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md) (function 75), and `emulator/docs/` (EMULATOR_PLAN.md, BUS_TRACE.md).
 
 #### B3: as built ####
 
@@ -4463,7 +4463,7 @@ interface only grows: the jump table gains its ninth entry, function 75 an argum
   flash, the options, the kept blocks), 15 and its contents, with the six listings the code moved (chapters 3, 4, 7
   and 13); the User's Guide's APPLE2, its errors and introduction; the Programmer's Guide's functions 75 and 77,
   `FT_INFO`, chapter 8 and appendices A and D; `docs/index/functions.json`;
-  [oodos.md](oodos.md#leaving-oodos-wozmon-and-apple2), [diag.md](diag.md) and `emulator/docs/EMULATOR_PLAN.md`,
+  [oodos.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#leaving-oodos-wozmon-and-apple2), [diag.md](diag.md) and `emulator/docs/EMULATOR_PLAN.md`,
   annotated.
 
 #### B6: as built ####
@@ -4646,7 +4646,7 @@ machine at revision 2 (U4), OODOS's console and WIN1H (U5), `DM_BANK8` and inter
   while MAP's AP8 is set, and on any other NB_ID (`$D1`, or nothing answering) it keeps the `VIDEO_ID` rule; VV1's
   `recheck()` follows the same rule (VV1's rule changed, approved). The message's prefix is kept. Its 33 BIOS pins
   moved to 0.17 with the rebuilt WASM core (C10). The Devices tab's north bridge row is later (Q19).
-- **The four questions of 2026-11-14** are recorded, dated, in [hw/oodos.md](oodos.md#the-oem-layer) and its phase 7 questions: DEF
+- **The four questions of 2026-11-14** are recorded, dated, in [hw/oodos.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#the-oem-layer) and its phase 7 questions: DEF
   SEG `$8000–$8FFF` keeps the screen-page meaning, never bank 8 RAM (Q1); GW-BASIC refuses any access meeting
   `$80000–$8FFFF` until 7d, in 7c's tail, OODOS unchanged (Q2); `DM_BANK8` after the version and DMA checks, `$FF`
   the old mode silently, no card a success, and the no-card `GX_BLOCK` gap on 7c's tail (Q3); the two-byte cache and
@@ -4688,7 +4688,7 @@ machine at revision 2 (U4), OODOS's console and WIN1H (U5), `DM_BANK8` and inter
   unchanged. The latest line a slot ends: 500 with a USB batch, 522 under 64 KB loads (was 503), the worst seen
   for a single slot; the budget case 505 (19 to spare in the frames sampled, not a worst case) both under a USB
   batch and under 64 KB loads (507 under loads at `9cee9bc` as U5 measured it; the books had kept B2's 497, review
-  round 1, W3). A worst-case sweep is later work, on [OOLIB's question 3](oolib.md#open-questions) (review round
+  round 1, W3). A worst-case sweep is later work, on [OOLIB's question 3](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oolib.md#open-questions) (review round
   2, N2). OSWIN gains 6 cycles a call (U6) and `GX_BLOCK`, already
   mapped, 7 → 16 (U7), both outside every timed bound. The books' figures are these measured ones (C8), never +17
   by hand.
@@ -4718,7 +4718,7 @@ machine at revision 2 (U4), OODOS's console and WIN1H (U5), `DM_BANK8` and inter
   disputed: question 5's answer stands. R3 is older than B7 (the one-byte cache had it) and is documented only, with
   no new interface: a hook that maps W1 through OOLIB ends with `GX_W1BACK`, so the program's next `GX_VMAP`, or
   `GX_BLOCK` of a block other than 1, is a full map (the Programmer's Guide's chapters 5 and 8, `oolib.inc`,
-  [hw/oolib.md](oolib.md)). The books: W1 option 1, the owner's change to the approved note in
+  [hw/oolib.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oolib.md)). The books: W1 option 1, the owner's change to the approved note in
   [video-rev2.md](video-rev2.md), each line reference +24 and "above" → "below", nothing else in that file; W2,
   W3 and W5, the costs above, measured at the final build; W4, the console as a second writer of WIN1H; W6,
   chapter 3's NBSET at `BOOT2` before the copy; W7, `HW_KNOWN` 44 B in [diag.md](diag.md); W8, a `DM_BANK8`
@@ -4730,8 +4730,8 @@ machine at revision 2 (U4), OODOS's console and WIN1H (U5), `DM_BANK8` and inter
   31 5,015 → 5,012 free. F2, a revision of R3, text only: after a drawing hook may have run, the program re-maps
   with `GX_VMAP` before it touches W1 (`GX_W1BACK` or `GX_BLOCK` alone isn't enough after `GX_BANK8`), and a
   hook's `GX_VMAP` moves slot 1's bank, which nothing puts back (the Programmer's Guide's chapters 5 and 8,
-  `oolib.inc`, [hw/oolib.md](oolib.md)). N1: the BDOS stub's cost in the Programmer's Guide's chapter 2 and
-  [hw/oodos.md](oodos.md), measured at the round's build, 142 in and 98 out (240) with WIN1H 0 and 150 and 101
+  `oolib.inc`, [hw/oolib.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oolib.md)). N1: the BDOS stub's cost in the Programmer's Guide's chapter 2 and
+  [hw/oodos.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md), measured at the round's build, 142 in and 98 out (240) with WIN1H 0 and 150 and 101
   (251) with WIN1H `$0E`. N2: the budget case's line 505 is a sampled figure, the worst seen for a single slot
   under loads 522, and a worst-case sweep is on OOLIB's question 3's later list, not in B7. The owner's rule from
   this round: every finding carries its lineage, new or a revision of an earlier fix (with its generation), and
@@ -4739,7 +4739,7 @@ machine at revision 2 (U4), OODOS's console and WIN1H (U5), `DM_BANK8` and inter
 - **Review round 3** (the owner's dispositions, 2026-11-18): 0 new, 1 revision (G1, of F2, generation 2). F2's
   recipe ("`GX_VMAP`, then `GX_W1BACK`") still fails if a hook fires between the two calls, so the R3 lineage ends
   with a rule, not another remedy: after `GX_BANK8`, a hook must not map W1 through OOLIB (the Programmer's
-  Guide's chapters 5 and 8, `oolib.inc`, [hw/oolib.md](oolib.md)). Saving the mapping state around a hook is a
+  Guide's chapters 5 and 8, `oolib.inc`, [hw/oolib.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oolib.md)). Saving the mapping state around a hook is a
   later design question in hw/oolib.md. No code changed.
 - **Not in B7** (Q16, Q18, Q19 and the plan's list): NB9, the word pass and the D1 alias pass (a later diagnostics
   BIOS); WIDE in the ROM or OODOS; GW-BASIC's DEF SEG, PEEK, POKE, BLOAD, BSAVE and P5's seed (7c's tail); RAM past
@@ -4892,7 +4892,7 @@ suits a debugger running on the machine itself, which then reads LADDR, LDATA an
 
 ## Emulator ##
 
-The emulator ([emulator/](../emulator/)) can run this design before any hardware exists. Its device model
+The emulator ([emulator/](https://github.com/jeffersonjhunt/ooe-6502/tree/v1.0)) can run this design before any hardware exists. Its device model
 (machine files, decoder, timed devices, bus trace) carries over. The additions, roughly in order:
 
 1. **The north bridge:** the registers at `$C680`, the native windows with ROM space and read-only bits, VEC, and
@@ -4906,7 +4906,7 @@ The emulator ([emulator/](../emulator/)) can run this design before any hardware
 5. **Apple II mode:** the IIe switch logic, the mode register and the clock switch. Check it by running real IIe
    software.
 6. **The Disk II controller,** with `.woz`, `.dsk`/`.do` and `.po` images (decided 2026-10-24; `.nib`, `.d13` and
-   `.2mg` are in the emulator's backlog, [EMULATOR_PLAN.md](../emulator/docs/EMULATOR_PLAN.md#backlog)).
+   `.2mg` are in the emulator's backlog, [EMULATOR_PLAN.md](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/docs/EMULATOR_PLAN.md#backlog)).
 7. **The sound card:** the registers and mailbox first, then the card's own 6510 (with the NMOS undocumented
    opcodes) and the SID, with sound later. *(Emulated 2026-10-25: the SIDs' oscillators and envelopes, which
    OSC3 and ENV3 read back, then the output stage (waveform DACs, the filter, the mixer) and sound in the WebUI,

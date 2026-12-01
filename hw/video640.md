@@ -6,7 +6,7 @@ memory layout stay frozen and which this work does not edit, as [design.md's "16
 transfers"](design.md#16-bit-transfers) is for the port's word grants. The definition programs and drivers use is
 the Technical Reference's [chapter 6, "Bitmap 640 and direct
 640"](../docs/oo1-technical-reference/06-video.md#bitmap-640-and-direct-640); OOLIB's side is in
-[oolib.md, "640×480 colour layers, interface version 13"](oolib.md#the-plan).
+[oolib.md, "640×480 colour layers, interface version 13"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oolib.md#the-plan).
 
 #### The owner's decisions ####
 
