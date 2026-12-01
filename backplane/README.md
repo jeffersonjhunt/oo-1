@@ -2,7 +2,8 @@ Backplane computer software
 ===========================
 
 Software for the backplane computer designed in `../hw/design.md`. Until the
-hardware exists it runs on `../emulator/machines/backplane.machine`.
+hardware exists it runs in the emulator ([ooe-6502](https://github.com/jeffersonjhunt/ooe-6502)), on
+`../machine/backplane.machine`.
 
 ## bios/ ##
 
@@ -19,8 +20,8 @@ The terminal is the serial card's COM1 at `$C300`, the TL16C552A's first UART;
 the addresses are in `bios/backplane.inc`. NMI re-enters the monitor.
 
 ```
-make -C bios
-../emulator/build/release/apps/emu/emulator --machine ../emulator/machines/backplane.machine bios/bios.rom
+make -C bios                 # BUILD=dir for a build out of the tree; make -C bios check for the 1.0 sums
+emulator --machine ../machine/backplane.machine bios/bios.rom    # ooe-6502's terminal app
 ```
 
 ## oohw/ ##

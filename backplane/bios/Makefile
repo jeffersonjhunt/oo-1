@@ -8,7 +8,10 @@
 # (splash/README.md).
 #
 #   make            # bios.rom and bios.rom.lbl (labels for --symbols), bios-even.rom and bios-odd.rom
-#   ../../emulator/build/release/apps/emu/emulator --machine ../../emulator/machines/backplane.machine bios.rom
+#   make BUILD=dir  # the same, objects and images in dir (made if it isn't there), for a build out of the tree
+#   make check      # the images match ../../release/1.0/SHA256SUMS (the ROM as released at 1.0)
+#
+# The emulator (ooe-6502) runs it: emulator --machine ../../machine/backplane.machine bios.rom
 
 AFLAGS  = -g  # debug info, so -Ln lists every label, not just the exports
 OBJS    = bios.o wozmon.o video.o input.o apple.o sd.o demo.o splash.o flash.o diag21.o diag22.o diag23.o
@@ -19,39 +22,49 @@ OOHW    = ../oohw
 HWOBJS  = hw-hwmem.o hw-hwzp.o \
           hw22-hwprobe.o hw22-hwclock.o hw22-hwfmt.o hw22-hwmem.o hw22-hwport.o hw22-hwzp.o \
           hw21-hwprobe.o hw21-hwclock.o hw21-hwfmt.o hw21-hwsdid.o hw21-hwzp.o
-ROM     = bios.rom
-CHIPS   = bios-even.rom bios-odd.rom
+BUILD  ?= .
+B       = $(BUILD)
+ROM     = $(B)/bios.rom
+CHIPS   = $(B)/bios-even.rom $(B)/bios-odd.rom
+SUMS    = ../../release/1.0/SHA256SUMS
 
 # Linked to a temporary file, then the flash's sums written (romsum.py), then renamed: a failed step leaves no bios.rom.
 # Then ROM A's two chips, a file each for a programmer: the even bytes and the odd (romsplit.py).
 .DELETE_ON_ERROR:
 all: $(ROM) $(CHIPS)
 
-$(ROM): $(OBJS) $(HWOBJS) bios.cfg romsum.py
-	ld65 -C bios.cfg $(OBJS) $(HWOBJS) -o $(ROM).tmp -Ln $(ROM).lbl
+$(B):
+	mkdir -p $@
+
+$(ROM): $(addprefix $(B)/,$(OBJS) $(HWOBJS)) bios.cfg romsum.py
+	ld65 -C bios.cfg $(addprefix $(B)/,$(OBJS) $(HWOBJS)) -o $(ROM).tmp -Ln $(ROM).lbl
 	python3 romsum.py $(ROM).tmp $(ROM).lbl
 	mv $(ROM).tmp $(ROM)
 
-bios-odd.rom: bios-even.rom
-bios-even.rom: $(ROM) romsplit.py
-	python3 romsplit.py $(ROM) bios-even.rom bios-odd.rom
+$(B)/bios-odd.rom: $(B)/bios-even.rom
+$(B)/bios-even.rom: $(ROM) romsplit.py
+	python3 romsplit.py $(ROM) $(B)/bios-even.rom $(B)/bios-odd.rom
 
-%.o: %.s backplane.inc diag.inc diagcon.inc diagtest.inc diagsnd.inc $(OOHW)/oohw.inc font/vga8x16.bin $(wildcard demo/*.bin)
-	ca65 $(AFLAGS) -I $(OOHW) $<
+$(B)/%.o: %.s backplane.inc diag.inc diagcon.inc diagtest.inc diagsnd.inc $(OOHW)/oohw.inc font/vga8x16.bin $(wildcard demo/*.bin) | $(B)
+	ca65 $(AFLAGS) -I $(OOHW) $< -o $@
 
-hw-%.o: $(OOHW)/%.s $(OOHW)/oohw.inc backplane.inc
+$(B)/hw-%.o: $(OOHW)/%.s $(OOHW)/oohw.inc backplane.inc | $(B)
 	ca65 $(AFLAGS) -I . -I $(OOHW) -D OOHW_ROM $< -o $@
 
-hw22-%.o: $(OOHW)/%.s $(OOHW)/oohw.inc backplane.inc
+$(B)/hw22-%.o: $(OOHW)/%.s $(OOHW)/oohw.inc backplane.inc | $(B)
 	ca65 $(AFLAGS) -I . -I $(OOHW) -D OOHW_ROM -D OOHW_BLK=22 $< -o $@
 
-hw21-%.o: $(OOHW)/%.s $(OOHW)/oohw.inc backplane.inc
+$(B)/hw21-%.o: $(OOHW)/%.s $(OOHW)/oohw.inc backplane.inc | $(B)
 	ca65 $(AFLAGS) -I . -I $(OOHW) -D OOHW_ROM -D OOHW_BLK=21 $< -o $@
+
+# The sums are of the files' names alone, so they hold for any BUILD.
+check: all
+	cd $(B) && sha256sum -c $(abspath $(SUMS))
 
 splash:
 	$(MAKE) -C splash
 
 clean:
-	rm -f $(OBJS) $(HWOBJS) $(ROM) $(ROM).lbl $(CHIPS)
+	rm -f $(addprefix $(B)/,$(OBJS) $(HWOBJS)) $(ROM) $(ROM).lbl $(CHIPS)
 
-.PHONY: all clean splash
+.PHONY: all check clean splash
