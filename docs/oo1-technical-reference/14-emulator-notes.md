@@ -8,18 +8,18 @@ The design record, for the reasons: [hw/design.md, "Emulator"](../../hw/design.m
 
 Status: **emulated**
 
-The emulator ([emulator/](../../emulator/)) builds a machine from a plain-text file, one line per chip, so a memory
+The emulator ([emulator/](https://github.com/jeffersonjhunt/ooe-6502/tree/v1.0)) builds a machine from a plain-text file, one line per chip, so a memory
 map can be read and diffed like a schematic. The format is in
-[`machine.h`](../../emulator/components/machine/include/machine.h). Five files are in
-[emulator/machines/](../../emulator/machines/):
+[`machine.h`](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/components/machine/include/machine.h). Five files are in
+[emulator/machines/](https://github.com/jeffersonjhunt/ooe-6502/tree/v1.0/machines):
 
 | File | The machine | CPU |
 |---|---|---|
-| [`backplane.machine`](../../emulator/machines/backplane.machine) | the OO-1: this book's machine | `w65c02s` |
-| [`apple1.machine`](../../emulator/machines/apple1.machine) | an Apple-1 with a 32 KB ROM; the terminal app's built-in default | `nmos6502` |
-| [`apple1-65c02.machine`](../../emulator/machines/apple1-65c02.machine) | the same with a W65C02S, as on a Replica-1 | `w65c02s` |
-| [`eater.machine`](../../emulator/machines/eater.machine) | Ben Eater's breadboard computer as his series ends: 6522, 6551, LCD, PS/2 keyboard | `w65c02s` |
-| [`eater-lcd8.machine`](../../emulator/machines/eater-lcd8.machine) | his first board: the LCD on 8 data lines, no serial port | `w65c02s` |
+| [`backplane.machine`](../../machine/backplane.machine) | the OO-1: this book's machine | `w65c02s` |
+| [`apple1.machine`](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/machines/apple1.machine) | an Apple-1 with a 32 KB ROM; the terminal app's built-in default | `nmos6502` |
+| [`apple1-65c02.machine`](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/machines/apple1-65c02.machine) | the same with a W65C02S, as on a Replica-1 | `w65c02s` |
+| [`eater.machine`](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/machines/eater.machine) | Ben Eater's breadboard computer as his series ends: 6522, 6551, LCD, PS/2 keyboard | `w65c02s` |
+| [`eater-lcd8.machine`](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/machines/eater-lcd8.machine) | his first board: the LCD on 8 data lines, no serial port | `w65c02s` |
 
 The `cpu` line picks the core: `nmos6502`, the NMOS 6502, or `w65c02s`, WDC's W65C02S. There is no other.
 
@@ -80,7 +80,7 @@ Emulated as step B1 of [the new bus](../../hw/design.md#the-new-bus-memory-by-ad
 - **No memory answers an I/O cycle,** `$C000–$C7FF`, whatever A0–A23 hold. Module IDs 0–5 and F, once RAM A–D and
   the flash, are empty: their blocks read `$FF` and have no ID byte.
 - **PS0–PS3 on a memory cycle** carry the master's ID: D for the CPU, 8 for a DMA memory-to-memory cycle, the card's
-  on a fly-by. The debugger's trace and the WebUI's show it so ([BUS_TRACE.md](../../emulator/docs/BUS_TRACE.md)),
+  on a fly-by. The debugger's trace and the WebUI's show it so ([BUS_TRACE.md](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/docs/BUS_TRACE.md)),
   with the address in at least five hex digits (six when A20–A23 aren't 0).
 - **What a tool reads at a physical address.** The decoder's `peek_physical()` (and the WebUI's physical view, the
   tests' `phys()`) is the CPU card's view: while MAP's AP8 is set (*proposed*, B7) bank 8 is the aperture, as
@@ -97,7 +97,7 @@ the code is right.
 
 Status: **emulated**
 
-The terminal app, `emulator` ([`apps/emu/main.cpp`](../../emulator/apps/emu/main.cpp)), runs a machine in a
+The terminal app, `emulator` ([`apps/emu/main.cpp`](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/apps/emu/main.cpp)), runs a machine in a
 terminal. Whatever the machine names `terminal` is the host's terminal; on the OO-1, which names none, it is the
 serial card's COM1, the serial line. `--lpt FILE` puts a printer on the card's LPT, its bytes appended to the file. The app has no USB keyboard, no joystick and no front panel, and it shows the video
 card's picture only at the end, with `--screen`.
@@ -143,10 +143,10 @@ too ([chapter 12](12-front-panel.md#switches-and-lights)).
 
 Status: **emulated**
 
-The WebUI ([apps/web/](../../emulator/apps/web/), and [its README](../../emulator/apps/web/ui/README.md)) runs the
+The WebUI ([apps/web/](https://github.com/jeffersonjhunt/ooe-6502/tree/v1.0/apps/web), and [its README](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/apps/web/ui/README.md)) runs the
 same core in the page, compiled to WebAssembly: a `Session`
-([`session.cpp`](../../emulator/components/session/session.cpp)) behind
-[`bindings.cpp`](../../emulator/apps/web/bindings.cpp), with `backplane.machine` and the BIOS built in.
+([`session.cpp`](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/components/session/session.cpp)) behind
+[`bindings.cpp`](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/apps/web/bindings.cpp), with `backplane.machine` and the BIOS built in.
 
 - **The clock.** 1.02, 1.79, 3.58 and 8.18 MHz (1,020,484, 1,789,773, 3,579,545 and 8,181,818 Hz), and Max, as
   fast as the browser can. It starts at 8.18 MHz and remembers a pick (a 7.16 MHz pick kept from before OODOS 0.24
@@ -191,7 +191,7 @@ Status: **emulated**
 
 - **The CPU is bus-cycle accurate.** Every cycle is one bus access, the dummy reads and writes included, at the
   address the silicon uses, so a trace can be compared with a logic analyser's cycle by cycle
-  ([`cpu6502.h`](../../emulator/components/cpu6502/include/cpu6502.h)). It still executes an instruction at a time,
+  ([`cpu6502.h`](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/components/cpu6502/include/cpu6502.h)). It still executes an instruction at a time,
   and takes interrupts between instructions.
 - **Wait states.** An access that RDY holds counts its extra cycles, from a mapping's `wait=`, the card's /WAIT
   ([above](#backplanemachine)). Since B2 the north bridge's WAIT0–3 add none
@@ -237,7 +237,7 @@ Status: **proposed**
 
 Emulated as step B5 ([hw/design.md, as built](../../hw/design.md#b5-as-built)).
 
-The machine file's `flash` lines ([`flash.h`](../../emulator/components/devices/include/flash.h)) are two chips side
+The machine file's `flash` lines ([`flash.h`](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/components/devices/include/flash.h)) are two chips side
 by side, as ROM A and ROM B are: flash offset *o* is byte *o* / 2 of the even chip (*o* even) or the odd one. A
 `flash` line's size must be even. Each chip, on its own:
 
@@ -413,7 +413,7 @@ emulator; each link goes to the note.
   - `$C060`, the cassette input, reads `$00`, and so does its mirror `$C068`, where hw/design.md says the cassette
     reads `$FF`. Without a USB card the whole game port reads `$00`
     ([What isn't there](13-apple-ii-mode.md#what-isnt-there),
-    [`apple_io.cpp`](../../emulator/components/devices/apple_io.cpp)).
+    [`apple_io.cpp`](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/components/devices/apple_io.cpp)).
 
 ### Revision 2 of the video card
 
@@ -467,7 +467,7 @@ monitor has to know:
 Status: **emulated**
 
 The terminal app's commands below are run from `emulator/`, after `cmake --preset release` and
-`cmake --build --preset release` ([emulator/README.md](../../emulator/README.md)).
+`cmake --build --preset release` ([emulator/README.md](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/README.md)).
 
 ### A ROM on the bare machine
 
@@ -505,9 +505,9 @@ lists the card's root directory, as a check.
 Status: **emulated**
 
 A `.COM` or `.PRL` under OODOS is built and calls OODOS as the
-[OODOS Programmer's Guide](../oodos-programmers-guide/README.md) says, and [AGENTS.md](../../AGENTS.md) has the
+[OODOS Programmer's Guide](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/README.md) says, and [AGENTS.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/AGENTS.md) has the
 rules: the BDOS call, the header, the zero page, the hardware OODOS owns. Building it, and putting it on a card with
-cpmtools, are in [Appendix F](../oodos-programmers-guide/appendix-f-building.md). A card with OODOS boots it at
+cpmtools, are in [Appendix F](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/appendix-f-building.md). A card with OODOS boots it at
 power-on, as the WebUI's demo card does.
 
 ### Checking a program
@@ -515,9 +515,9 @@ power-on, as the WebUI's demo card does.
 Status: **emulated**
 
 Programs are checked in the emulator's native tests, run by `ctest`
-([emulator/test/host/README.md](../../emulator/test/host/README.md)). For a program under OODOS, the rig in
-[`oodos_rig.h`](../../emulator/test/host/oodos_rig.h) does it: `CcpRig` boots OODOS.SYS, `put_m()` puts a `.COM`
+([emulator/test/host/README.md](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/test/host/README.md)). For a program under OODOS, the rig in
+[`oodos_rig.h`](https://github.com/jeffersonjhunt/oodos/blob/v1.0/test/oodos_rig.h) does it: `CcpRig` boots OODOS.SYS, `put_m()` puts a `.COM`
 on `M:`, and `cmd("m:name")` types it at the prompt and returns what it printed.
-[`test_docs_examples.cpp`](../../emulator/test/host/test_docs_examples.cpp) is the smallest suite that does this,
-for the books' examples in [docs/examples/](../examples/)
-([Appendix F, "Running it"](../oodos-programmers-guide/appendix-f-building.md#running-it)).
+[`test_docs_examples.cpp`](https://github.com/jeffersonjhunt/oodos/blob/v1.0/test/test_docs_examples.cpp) is the smallest suite that does this,
+for the books' examples in [docs/examples/](https://github.com/jeffersonjhunt/oodos/tree/v1.0/docs/examples)
+([Appendix F, "Running it"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/appendix-f-building.md#running-it)).

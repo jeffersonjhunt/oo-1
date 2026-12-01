@@ -25,7 +25,7 @@ physical `n × $4000`, and bank b is blocks 4b to 4b+3.
 
 Apple II mode uses banks 0–5 and E in its own way, and puts the IIe's character ROM in the video card's own
 memory, not in these banks (*proposed*: [chapter 13](13-apple-ii-mode.md)). OODOS's use of the banks is in the
-[Programmer's Guide](../oodos-programmers-guide/05-memory-and-banking.md#blocks).
+[Programmer's Guide](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/05-memory-and-banking.md#blocks).
 
 The flash is a second physical space, beside the RAM. ROM A, on the CPU card, is 512 KB, 32 blocks, and holds the
 BIOS and, since B5 (*proposed*), the Apple IIe ROM images and their character sets. ROM B is the game cartridge
@@ -93,7 +93,7 @@ draws from 2 MB of its own memory and shows 64 KB of it, in four 16 KB slots, th
 - **AP8 is 1 at reset.** The BIOS clears it at boot on a machine with no video card, where bank 8 would
   otherwise read `$FF`. OODOS keeps it set, so programs built for bank 8 run as they did, and clears it for a
   program that asks, by function 83's `DM_BANK8`
-  ([the Programmer's Guide](../oodos-programmers-guide/07-function-reference.md#bdos-83)); its warm boot sets it
+  ([the Programmer's Guide](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/07-function-reference.md#bdos-83)); its warm boot sets it
   again. The ROM's diagnostics clear it for their run.
 - **With AP8 clear** bank 8 is the RAM card's: the machine has the whole 1 MB once AP8 is clear, with the
   aperture beside it at `$E00000`.
@@ -248,4 +248,4 @@ What the BIOS and the monitor keep in bank 0, from [`backplane.inc`](../../backp
 | `$0400–$05FF` | the SD card's sector buffer; the video demo's sprite table | |
 | `$1000–$BFFF` | where the SD boot loads `/BOOT.BIN` | [chapter 3](03-boot.md#booting-from-the-sd-card) |
 
-A program under OODOS has a different map: the [Programmer's Guide](../oodos-programmers-guide/README.md) has it.
+A program under OODOS has a different map: the [Programmer's Guide](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/README.md) has it.

@@ -1,16 +1,5 @@
-# Entries and names not written yet, one a line (docs/README.md, "Checking the books").
+# Entries not written yet, one anchor a line (docs/README.md, "Checking the book").
 #
-# check_docs.py lets an entry the sources call for be missing only if it is here, and fails
-# on a name here that is written now (take it off) or that names nothing in the sources. G1
-# wrote the functions and the commands of phases 0-4, 47 among them; phase 5a wrote 59 and 60, and
-# 5b and 5c wrote GENCOM, GET, PUT and SUBMIT, so no command is left. G2 wrote every register. The util- names are checked against
-# oodos/utils/*.s, the CCP's built-ins (BINAMES in oodos/sys/ccp.s, by the long name) and
-# check_docs.py's PLANNED, the commands with no source yet (hw/oodos.md, "Phases"). The ui-
-# anchors are OOUI's calls, the ui_ names on oodos/include/ooui.inc's .global lines (guard D3),
-# whose entries go in the Programmer's Guide's chapter 9.
-#
-# The name- lines are guard D4's: each a name oodos.inc, oolib.inc or ooui.inc defines, or a
-# file of oodos/include they include (biosfn.inc, vmem.inc), that the Programmer's Guide doesn't
-# name yet in a code span (ooui.inc's, in chapter 9). check_docs.py says which names it takes
-# (Check.inc_names); a name-NAME the books name now, or that no include defines, fails, so this
-# list only shrinks too.
+# check_docs.py lets an entry backplane.inc calls for (reg- and the address in lower-case hex)
+# be missing only if it is here, and fails on an anchor here that is written now (take it off)
+# or that names nothing in backplane.inc. G2 wrote every register, so the list is empty.

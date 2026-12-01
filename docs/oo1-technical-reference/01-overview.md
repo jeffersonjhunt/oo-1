@@ -1,7 +1,7 @@
 # 1 Overview
 
 The machine as a whole: the backplane, its slots and the module IDs that decode them, and the clocks. No card is
-built yet, so what this book describes is **emulated**, in the emulator ([emulator/](../../emulator/)), or
+built yet, so what this book describes is **emulated**, in the emulator ([emulator/](https://github.com/jeffersonjhunt/ooe-6502/tree/v1.0)), or
 **proposed**, designed only ([docs/README.md](../README.md#status-tags)). The emulator is the reference: where it
 and hw/design.md differ, this book says what the emulator does and notes the difference.
 

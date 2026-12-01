@@ -99,7 +99,7 @@ ECHOED:         RTS                    ; Return.
 ```
 
 OODOS's BIOS does the same for its TTY device, and takes the line's bytes by COM1's data interrupt into a ring of
-255 ([chapter 4](04-interrupts.md#under-oodos)) ([hw/oodos.md, "BIOS"](../../hw/oodos.md#bios)).
+255 ([chapter 4](04-interrupts.md#under-oodos)) ([hw/oodos.md, "BIOS"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#bios)).
 
 ## The VIA and the joystick ports
 
@@ -115,11 +115,11 @@ The registers are in WDC's order: the ports and their directions at `$0–$3`, t
 `$8–$9`, then SR, ACR, PCR, IFR and IER, and port A again at `$F` ([Registers](#registers)).
 
 **Under OODOS,** the VIA's IER and IFR are OODOS's, and its ACR but for timer 1's mode bits
-([AGENTS.md](../../AGENTS.md)). **Since OODOS 0.16 timer 1 is the program's, polled:** its counter, its latches,
+([AGENTS.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/AGENTS.md)). **Since OODOS 0.16 timer 1 is the program's, polled:** its counter, its latches,
 ACR's bits 7–6 (the rest of ACR kept as read) and its IFR flag, never its IER bit; OODOS's tick is the north
 bridge's ([chapter 11](11-north-bridge-and-rtc.md#the-timebase)), and its cold boot and warm boot turn every VIA
-interrupt off and put ACR to 0 ([the Programmer's Guide, chapter 8](../oodos-programmers-guide/08-game-services.md#the-clocks)). Timer 2, the ports and the shift register are to be the program's,
-through OODOS: [hw/oolib.md, "The VIA is shared"](../../hw/oolib.md#the-via-is-shared). Since L2, while a program
+interrupt off and put ACR to 0 ([the Programmer's Guide, chapter 8](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/08-game-services.md#the-clocks)). Timer 2, the ports and the shift register are to be the program's,
+through OODOS: [hw/oolib.md, "The VIA is shared"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oolib.md#the-via-is-shared). Since L2, while a program
 has an event area of layout 2 open, OODOS reads the joysticks at every tick: port A by its no-handshake register
 (`$C34F`), port B by IORB, which clears CB1's and CB2's flags as any read of it does.
 
@@ -230,7 +230,7 @@ Status: **proposed**
 The design brings the VIA's spare lines out to a 2×10 header: PA5–PA7 and PB5–PB7, with PB6 as timer 2's pulse
 input and PB7 as timer 1's output, and CA1, CA2, CB1 and CB2 for handshakes and the shift register. It is for
 hobby hardware: an LCD, a sensor, a second keyboard. hw/oolib.md has a call to claim it, so that only one program
-drives it at a time ([hw/oolib.md, "The user port"](../../hw/oolib.md#the-user-port)).
+drives it at a time ([hw/oolib.md, "The user port"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oolib.md#the-user-port)).
 
 In the emulator the joysticks take both ports, and nothing else can be put on the VIA. The user port's lines read
 1 and go nowhere.
@@ -290,7 +290,7 @@ KEYHIT:
                 RTS
 ```
 
-The chip needs 425 ns between reading RBR and reading LSR or IIR with the FIFOs on; a load and its wait state take longer. Under OODOS its data interrupt fills the receive ring ([hw/oodos.md, "The serial receive buffer"](../../hw/oodos.md#the-serial-receive-buffer)).
+The chip needs 425 ns between reading RBR and reading LSR or IIR with the FIFOs on; a load and its wait state take longer. Under OODOS its data interrupt fills the receive ring ([hw/oodos.md, "The serial receive buffer"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#the-serial-receive-buffer)).
 
 <a id="reg-c308"></a>
 ### $C308 COM2: the second UART
@@ -956,7 +956,7 @@ R/W.
 
 #### Notes
 
-Under OODOS, ACR is OODOS's ([AGENTS.md](../../AGENTS.md)): it holds both timers' modes, so a program writing it
+Under OODOS, ACR is OODOS's ([AGENTS.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/AGENTS.md)): it holds both timers' modes, so a program writing it
 could stop the system tick that OODOS is to run on timer 1.
 
 <a id="reg-c34c"></a>

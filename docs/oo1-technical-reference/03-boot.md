@@ -236,7 +236,7 @@ FAT volume prints `SD ERROR 09`, since only error 8, not found, is passed over i
 `C809R` lists the card's root directory, as a check: the card's name and size in sectors, then each entry's name
 with `/` for a directory or its size in hex.
 
-An OODOS card's `/BOOT.BIN` is OOLDR, which loads OODOS.SYS ([hw/oodos.md, "Loading"](../../hw/oodos.md#loading)).
+An OODOS card's `/BOOT.BIN` is OOLDR, which loads OODOS.SYS ([hw/oodos.md, "Loading"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#loading)).
 So a machine with an OODOS card boots OODOS at power-on, and one without boots to the monitor.
 
 ## The flash update

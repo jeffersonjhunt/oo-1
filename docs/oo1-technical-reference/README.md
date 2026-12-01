@@ -4,10 +4,10 @@ The machine without OODOS: the backplane, memory and banking, the boot, interrup
 registers. For whoever writes a BIOS, a driver, OOLIB, or a program that runs on the bare machine or from ROM.
 Every section carries a status tag: **built** (on a real card), **emulated** (in the emulator, not yet built) or
 **proposed** (designed only). Programs under OODOS should go through the
-[Programmer's Guide](../oodos-programmers-guide/README.md) instead, and leave the hardware that OODOS owns alone
-([AGENTS.md](../../AGENTS.md)). How the books are kept is in [docs/README.md](../README.md).
+[Programmer's Guide](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/README.md) instead, and leave the hardware that OODOS owns alone
+([AGENTS.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/AGENTS.md)). How the books are kept is in [docs/README.md](../README.md).
 
-No card is built yet, so the book describes the emulator ([emulator/](../../emulator/)). Where the emulator and the
+No card is built yet, so the book describes the emulator ([emulator/](https://github.com/jeffersonjhunt/ooe-6502/tree/v1.0)). Where the emulator and the
 design record ([hw/design.md](../../hw/design.md)) differ, the book says what the emulator does and notes the
 difference; [chapter 14](14-emulator-notes.md#what-differs) has them all in one list.
 

@@ -278,7 +278,7 @@ resolution shows doubled. Sprites of the two sizes can be on the screen at once.
   groups share a bit. Two doubled sprites collide exactly as they would with SPRCTL 0; two full-resolution sprites
   side by side (pixels at X 1–8 and 9–16) don't.
 - **The pointer.** OODOS's pointer sprite is doubled unless a program asks function 83's `DM_POINTER` for a
-  full-resolution one ([the Programmer's Guide, chapter 7](../oodos-programmers-guide/07-function-reference.md#bdos-83)).
+  full-resolution one ([the Programmer's Guide, chapter 7](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/07-function-reference.md#bdos-83)).
 
 **Costs** (measured in the emulator, [hw/sprites640.md, "As built"](../../hw/sprites640.md)): with SPRCTL 0 a frame
 takes what it did. The dearest case is 64 doubled sprites of 64 × 64 drawn while SPRCTL is 1 (each doubled pixel then
@@ -372,7 +372,7 @@ program's part, and its pointer is written only while SPRBASE is in it.
 **The aperture.** Slot 0 is OODOS's and always shows card bank 0, the console's, where the console writes its
 text: since B7 (*proposed*) at `$E00000–$E03FFF`, through W1 with WIN1H `$0E` and block 0. Slot 1, at `$84000–$87FFF` (block 33), or after `GX_BANK8` at
 `$E04000–$E07FFF` (WIN1H `$0E` with block 1), is the program's, through OOLIB under the W1 contract
-([the Programmer's Guide, chapter 5](../oodos-programmers-guide/05-memory-and-banking.md#the-w1-contract)).
+([the Programmer's Guide, chapter 5](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/05-memory-and-banking.md#the-w1-contract)).
 Slots 2 and 3 are OODOS's too, at `$E08000–$E0FFFF`: function 83's card-to-card copy
 borrows them for each piece and puts them back, and since OODOS 0.22 its `DM_MOVE` borrows slot 3 to read a file
 straight into card memory, a run of sectors (4 at most: 2 KB, 2,048 cycles on channel 0) or a record at a time, none

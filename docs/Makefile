@@ -1,12 +1,9 @@
-# The books (README.md): the drift check, its own tests, the indexes.
+# The Technical Reference (README.md): the drift check, its own tests, the index.
 #
 #   make check      # tools/check_docs.py, then tools/test_check_docs.py
 #   make coverage   # what is written, and what isn't yet
-#   make index      # regenerate index/*.json from the entries
+#   make index      # regenerate index/registers.json from the entries
 #   make prune      # take what is written now off tools/unwritten.txt
-#
-# The examples are built and run by the emulator's test_docs_examples
-# (examples/Makefile builds them on their own).
 
 PYTHON = python3 -I -B
 

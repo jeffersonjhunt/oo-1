@@ -55,7 +55,7 @@ IRQ:            PHA
 ```
 
 A program that enables an interrupt brings its own handler, through VEC ([below](#vec-and-the-vectors)). Under
-OODOS, the interrupts and the vectors are OODOS's ([below](#under-oodos), [AGENTS.md](../../AGENTS.md)).
+OODOS, the interrupts and the vectors are OODOS's ([below](#under-oodos), [AGENTS.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/AGENTS.md)).
 
 ## Finding the source: IRQL and IRQH
 
@@ -127,7 +127,7 @@ windows' layout, and resets to the same value as W3, so a reset reads its vector
 
 Status: **built**
 
-Since OOLIB's L1 ([hw/oolib.md, "The plan"](../../hw/oolib.md#the-plan)) OODOS owns /IRQ, and runs with the CPU's
+Since OOLIB's L1 ([hw/oolib.md, "The plan"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oolib.md#the-plan)) OODOS owns /IRQ, and runs with the CPU's
 I flag clear: programs, the CCP, and the BDOS during its calls. Its IRQ vector points into common memory
 (`$F800–$FFFF`), which since OODOS 0.16 is the north bridge's common hole: the same bytes whatever W3 holds
 ([chapter 11](11-north-bridge-and-rtc.md#the-common-hole)), and a vector pull reads the hole whatever VEC holds, so
@@ -146,7 +146,7 @@ the handler is there whatever block a program or a far call has in W3.
   counter is written by the bridge's mirror on DMA channel 7, not by a handler. The video
   card's vertical blank (VIDEO_IEN bit 0), for its frame counter; and COM1's and COM2's data interrupt (IER bit 0,
   OUT2 on; since OODOS 0.23 on the TL16C552A, at the FIFO's trigger of 8 bytes, or the timeout), for the serial
-  line's receive buffers ([hw/oodos.md, "OODOS 0.23"](../../hw/oodos.md#oodos-023-the-tl16c552a)). An interrupt that
+  line's receive buffers ([hw/oodos.md, "OODOS 0.23"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#oodos-023-the-tl16c552a)). An interrupt that
   is the tick alone (IRQL `$FF`, IRQH `$DF`) takes the fast path. ID 6 reads INTSTAT: bit 3 to the VIA's service,
   the UARTs' bits to the serial service, which takes each byte LSR says is waiting into a 255-byte ring a port in
   OODOS's memory (about 107 cycles a byte in a stream; a lone key's pass 284 cycles from the interrupt to its RTI);
@@ -181,7 +181,7 @@ the handler is there whatever block a program or a far call has in W3.
   or the pointer is on, the frame handler copies each slot whose bit the program set by DMA channel 1 (CARD 9, the
   video card), through the video card's data port into card memory (*proposed*; the CPU held a cycle a byte, 1 KB at most: inside
   the blank's 10,240 cycles, with the pointer and a stream, line 505 at the latest under a USB batch and under
-  64 KB loads alike in the frames sampled at B7's final build, as [hw/oolib.md](../../hw/oolib.md#the-plan)
+  64 KB loads alike in the frames sampled at B7's final build, as [hw/oolib.md](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oolib.md#the-plan)
   records; a sampled figure, not a worst case: a single 512-byte slot under loads was seen ending at line 522, and
   a worst-case sweep is later work), then
   writes the pointer sprite's X and Y the same way, before
@@ -202,7 +202,7 @@ the handler is there whatever block a program or a far call has in W3.
   Each way turns the common hole off before the ROM runs.
 
 The Programmer's Guide has what programs get from it: the counters, the event area and the hooks
-([chapter 8](../oodos-programmers-guide/08-game-services.md)).
+([chapter 8](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/08-game-services.md)).
 
 ## Pause/Break
 

@@ -138,9 +138,9 @@ GUI or Alt keys, on buttons 0 and 1. [Chapter 13](13-apple-ii-mode.md) has the a
 
 Status: **built**
 
-OODOS's console reads KEY. Since OOLIB's L2 ([hw/oolib.md, "The plan"](../../hw/oolib.md#the-plan)) OODOS also
+OODOS's console reads KEY. Since OOLIB's L2 ([hw/oolib.md, "The plan"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oolib.md#the-plan)) OODOS also
 takes the rest of the card for a program that opens an event area of layout 2
-([the Programmer's Guide, chapter 8](../oodos-programmers-guide/08-game-services.md#input)), and only while it is open:
+([the Programmer's Guide, chapter 8](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/08-game-services.md#input)), and only while it is open:
 
 - **IEN** all four (`$0F`), and the card's interrupt on IRQH bit 3 is OODOS's dispatcher's. Its handler clears
   ISR's MOUSE, GAME and DEVICE bits before it reads what they flag, and KEY's only when it finds the FIFO empty

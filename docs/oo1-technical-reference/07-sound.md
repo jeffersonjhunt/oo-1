@@ -160,7 +160,7 @@ what CTRL's RESET does ([chapter 13](13-apple-ii-mode.md#the-reset-pulse)). Appl
 Status: **built**
 
 OODOS drives the card itself, through function 82 ([the Programmer's Guide,
-chapter 8](../oodos-programmers-guide/08-game-services.md#sound)); a program never writes the card's registers. Its
+chapter 8](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/08-game-services.md#sound)); a program never writes the card's registers. Its
 three parts, the tune player (`SC_TUNE`), the stream (`SC_STREAM`) and music (`SC_MUSIC`), are claimed one program at
 a time; the sound bank, the beep, the mix and the EQ need no claim. The operations ask the card in records and take
 its replies, and the event area's sound part (+96–127) shows the stream's, the tune's and music's state once a frame

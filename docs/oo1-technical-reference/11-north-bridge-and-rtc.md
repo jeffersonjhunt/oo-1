@@ -213,7 +213,7 @@ interrupts only when software has work for it, and a mirror, which writes the co
   tick hook's period, so MSF is the hook due; with a layout-2 area open it is 1, OODOS's 1 kHz software tick for
   the joysticks; with neither, 0, and the bridge doesn't interrupt at all. Its acknowledge is `$A0` (MSF, MSIE
   kept). A program reads the clocks through function 80
-  ([the Programmer's Guide, chapter 8](../oodos-programmers-guide/08-game-services.md#the-clocks)).
+  ([the Programmer's Guide, chapter 8](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/08-game-services.md#the-clocks)).
 
 ## The window shadow
 
@@ -252,7 +252,7 @@ is emptied it draws the next 32 (about 26 ms), trying three times before it repo
 - [RNGCNT](#reg-c69a) is the bytes left; a read of [RNGDATA](#reg-c69b) takes the next, `$00` when the pool is
   empty. Read RNGDATA with a load only.
 - **Under OODOS** the registers are OODOS's: a program asks
-  [function 78](../oodos-programmers-guide/07-function-reference.md#bdos-78).
+  [function 78](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/07-function-reference.md#bdos-78).
 - **The emulated chip** gives a fixed stream by default, the same bytes every run, for tests; the apps take the
   host's random device. The machine file's `rng_chip=locked|unlocked|none` sets what the bridge finds
   ([chapter 14](14-emulator-notes.md)).
@@ -1282,7 +1282,7 @@ Emulated as step B7.
 OOLIB's window (since OODOS 0.11, interface 12). After a program's `GX_BANK8`, OOLIB maps the aperture's slot 1 with
 WIN1H `$0E` and WIN1 1 (`$E04000`), and puts WIN1H back to 0 with block 1. OODOS saves, clears and restores WIN1H
 on the way into the BDOS, the interrupt dispatcher and the hooks, so its own code finds it 0
-([the Programmer's Guide, chapter 5](../oodos-programmers-guide/05-memory-and-banking.md#the-w1-contract)).
+([the Programmer's Guide, chapter 5](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/05-memory-and-banking.md#the-w1-contract)).
 OODOS's console maps W1 with WIN1H `$0E`, block 0, for each character.
 
 <a id="reg-c6a2"></a>
@@ -1424,7 +1424,7 @@ Emulated as step B7.
 MAP whole at boot and at Break, 1 with `VIDEO_ID` `$92`, else 0, and the diagnostics write 0 for their run, so they
 test all 64 RAM blocks ([chapter 15](15-diagnostics.md)). OODOS writes MAP the same way at its warm boot and clears
 AP8 only for a program that asks, by function 83's `DM_BANK8`
-([the Programmer's Guide, chapter 7](../oodos-programmers-guide/07-function-reference.md#bdos-83)). The Console card
+([the Programmer's Guide, chapter 7](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/07-function-reference.md#bdos-83)). The Console card
 and the bus spy, driving the bus themselves, see bank 8 as the RAM card's whatever AP8 holds. Apple II mode's map
 ignores it.
 

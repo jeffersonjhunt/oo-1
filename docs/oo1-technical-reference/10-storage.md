@@ -106,7 +106,7 @@ Under the monitor the card is left this way:
   ([chapter 4](04-interrupts.md#pausebreak)).
 
 OODOS's BIOS keeps the same habits: it polls, sets CTRL's DMA bit only around a transfer, puts UNIT back to 0, and
-uses CTRL's RESET on a command that hasn't ended in about a second ([hw/oodos.md, "BIOS"](../../hw/oodos.md#bios)).
+uses CTRL's RESET on a command that hasn't ended in about a second ([hw/oodos.md, "BIOS"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#bios)).
 
 ## Commands
 
@@ -371,7 +371,7 @@ LOADRUN:        LDA     #DMA_ON        ; the master on, no burst limit
 ```
 
 OODOS's BIOS moves one sector at a time the same way, both ways, and checks channel 0's terminal count after the
-command, to be sure all 512 bytes moved ([hw/oodos.md, "BIOS"](../../hw/oodos.md#bios)).
+command, to be sure all 512 bytes moved ([hw/oodos.md, "BIOS"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#bios)).
 
 ## The Disk II
 
@@ -456,7 +456,7 @@ The emulator turns every image into a stream of bits for each track when it load
 A disk can be saved back as `.woz`, or as sectors while every track still reads as 16 ordinary ones. The terminal
 app's `--disk` puts a disk in drive 1 and keeps what is written in memory; the file isn't changed. The disks stay
 in their drives through a power cycle. `.nib`, `.d13` and `.2mg` are in the emulator's backlog
-([EMULATOR_PLAN.md](../../emulator/docs/EMULATOR_PLAN.md#backlog)).
+([EMULATOR_PLAN.md](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/docs/EMULATOR_PLAN.md#backlog)).
 
 ### In native mode
 
@@ -574,16 +574,16 @@ website has none unless it is given one (Settings, ROMs). Without it the switche
 phases move the head, Q6 and Q7 change. But every step of the sequencer clears the data register, so an even switch
 reads `$00`, bit 7 is never set and nothing is read from a disk. A native driver's waits must end on their own.
 OODOS's do: on such a card O: and P: are there, and using one gives Disk I/O after a fraction of a second, as an
-empty drive does ([the User's Guide, "Drives"](../oodos-users-guide/03-drives-and-files.md#drives)).
+empty drive does ([the User's Guide, "Drives"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-users-guide/03-drives-and-files.md#drives)).
 
 ### How OODOS drives it
 
 Status: **emulated**
 
-OODOS's driver is [`oodos/sys/disk2.s`](../../oodos/sys/disk2.s), in the BIOS's block (61), under the BIOS's layer
+OODOS's driver is [`oodos/sys/disk2.s`](https://github.com/jeffersonjhunt/oodos/blob/v1.0/oodos/sys/disk2.s), in the BIOS's block (61), under the BIOS's layer
 for Apple CP/M disks. The drives it gives programs, O: and P:, are in the Programmer's Guide
-([Removable drives](../oodos-programmers-guide/03-file-system.md#removable-drives-o-and-p)) and the User's Guide
-([Drives](../oodos-users-guide/03-drives-and-files.md#drives)); this is how it uses the card.
+([Removable drives](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/03-file-system.md#removable-drives-o-and-p)) and the User's Guide
+([Drives](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-users-guide/03-drives-and-files.md#drives)); this is how it uses the card.
 
 - **The format** is the 16-sector format DOS 3.3 writes, which the emulator also writes a `.dsk` out as: each
   sector an address field (`D5 AA 96`, the volume, track and sector and their checksum, each in two disk bytes,
@@ -613,7 +613,7 @@ for Apple CP/M disks. The drives it gives programs, O: and P:, are in the Progra
   empties its buffers, and the BDOS reads the directory again and compares its checksums. Another disk is logged in
   afresh, and a file open on the old one gets error 10, Media Change. A drive accessed within the same second of
   the clock is taken as unchanged. The rules are the Programmer's Guide's
-  ([Removable drives](../oodos-programmers-guide/03-file-system.md#removable-drives-o-and-p)).
+  ([Removable drives](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/03-file-system.md#removable-drives-o-and-p)).
 - **Interrupts and DMA during a sector.** The BDOS runs with interrupts on, so the driver masks them only a field
   at a time: from an address field's first byte (its `D5`) to the end of the data field read or written after it,
   about 12 ms a sector, less than a frame. It turns them back on, if its caller had them on, before it looks for
@@ -625,7 +625,7 @@ for Apple CP/M disks. The drives it gives programs, O: and P:, are in the Progra
   and motor off and the master enable back on before the monitor, so a write it cuts short loses that sector and
   the rest of the track is kept.
 
-The design record is [hw/oodos.md, "The plan, phase 6"](../../hw/oodos.md#the-plan-phase-6).
+The design record is [hw/oodos.md, "The plan, phase 6"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#the-plan-phase-6).
 
 ## Registers
 

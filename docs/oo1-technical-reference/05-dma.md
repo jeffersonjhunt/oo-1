@@ -5,7 +5,7 @@ own, memory to memory copies and fills, and transfers for the cards, which ask b
 
 The design record, for the reasons: [hw/design.md, "The DMA controller, revision 3"](../../hw/design.md#the-dma-controller-revision-3)
 (revision 2's SELECT window retired by the DMA campaign, [hw/oodos.md, "OODOS
-0.21"](../../hw/oodos.md#oodos-021-dma-revision-3-and-wide)) and [the B2
+0.21"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#oodos-021-dma-revision-3-and-wide)) and [the B2
 migration](../../hw/design.md#the-b2-migration-revision-1-dropped).
 
 ## The controller
@@ -79,7 +79,7 @@ millisecond mirror ([chapter 11](11-north-bridge-and-rtc.md#reg-c6af)), programm
 never outlives it, and puts channels 0–6's CARDs back to OODOS's own (DMAWARM: `$07`, `$19`, `$1A`, `$18`, then
 `$08`: WIDE where the card takes words, [16-bit transfers](#16-bit-transfers)), leaving channel 7 armed; then its
 DEAFEN turns every IEN bit off but the stream's, clearing the STATUS bits it turns off. The Programmer's Guide's
-[function 83](../oodos-programmers-guide/07-function-reference.md#bdos-83) has the calls.
+[function 83](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/07-function-reference.md#bdos-83) has the calls.
 
 ### Apple II mode
 
@@ -191,9 +191,9 @@ A reserved XFER or DIR (`%11`) never runs. A block channel with no card behind i
 module) still runs when REQ starts it: card to memory writes `$FF`, the floating bus.
 
 OODOS's BIOS reads the SD card on channel 0 and copies M:, the RAM disk, on channel 3
-([hw/oodos.md, "BIOS"](../../hw/oodos.md#bios)). Since OODOS 0.22 every transfer a program asks for goes through one
+([hw/oodos.md, "BIOS"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#bios)). Since OODOS 0.22 every transfer a program asks for goes through one
 engine, the transfer framework (function 83's `DM_MOVE` and its shorthands, function 82's loads; [the Programmer's
-Guide](../oodos-programmers-guide/07-function-reference.md#bdos-83)), which chooses the channels by the two ends:
+Guide](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/07-function-reference.md#bdos-83)), which chooses the channels by the two ends:
 channel 0 for a file's sectors, 1 for the video port, 2 for the sound card's DATA, 3 for memory to memory (and
 OODOS's one DMAGO, in its resident code), and reads ACTIVE first for the channels it needs. Its pieces are sized by cycles, not bytes (the piece rule, OODOS
 0.21): a piece with interrupts on holds the CPU 4,096 cycles at most, one with them masked 2,048 (one more cycle
@@ -248,7 +248,7 @@ card-memory side and the channel's ADDR as the system-RAM side:
 
 Under OODOS the port and channel 1 are OODOS's ([above](#under-oodos)); a program reaches card memory in bulk
 through function 83's card operations
-([function 83](../oodos-programmers-guide/07-function-reference.md#bdos-83)), which need the DMA controller.
+([function 83](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/07-function-reference.md#bdos-83)), which need the DMA controller.
 
 ## 16-bit transfers
 

@@ -55,8 +55,8 @@ up (after a LOAD ADRS, say) can't change a run a program asked for. `$C815` with
 `$C812`, question and all, so `C815R` typed at the monitor still asks; with no diagnostics in the flash it returns,
 carry set, A, X, Y and W2 as they were.
 
-**From `A>`,** `DIAG` ([the User's Guide](../oodos-users-guide/04-built-in-commands.md#util-diag)) asks first, then
-calls function 75 with A = 2 ([the Programmer's Guide](../oodos-programmers-guide/07-function-reference.md#bdos-75)).
+**From `A>`,** `DIAG` ([the User's Guide](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-users-guide/04-built-in-commands.md#util-diag)) asks first, then
+calls function 75 with A = 2 ([the Programmer's Guide](https://github.com/jeffersonjhunt/oodos/blob/v1.0/docs/oodos-programmers-guide/07-function-reference.md#bdos-75)).
 OODOS looks at block 23 through W2 (the signature, and the BIOS version at `$801C` against the one the cold boot
 read from the greeting), and without them returns A = `$FF`, X = `$FC` and goes on. Otherwise it writes the changed
 buffers back, stops the Disk II (its write mode and motor off, and the DMA controller's master enable put back if a
