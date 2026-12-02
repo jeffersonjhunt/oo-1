@@ -34,7 +34,9 @@ bug: where they differ, fix the book.
   is designed but not emulated gets no equate until the emulator has it.
 - **The clock is one constant.** The ROM's CPU clock is `HZ` in `backplane.inc` (8,181,818 Hz); everything the ROM
   times derives from it. `tools/clock_literals.py` fails on a clock figure written out anywhere else in
-  `backplane/`.
+  `backplane/` or `machine/`. The hardware's record of all the clocks is
+  [`machine/oo1_clock.h`](machine/oo1_clock.h), and the emulator's is the machine file's `clock` lines (in master
+  ticks); `tools/check_clock.py` holds those two and `HZ` together.
 - **The ROM's entry points as released at 1.0 change only through the owner** (the 1.0 freeze, applied to the ROM).
   The jump table at `$C800` (nine entries, the ninth the dispatching entry `$C818`), what each takes and returns,
   and the flash blocks' layout stay as `release/1.0/SHA256SUMS` records them. A change that would move or remove
@@ -55,5 +57,5 @@ bug: where they differ, fix the book.
 - **The book:** `make -C docs check` ([docs/README.md](docs/README.md#checking-the-book)). An equate added to
   `backplane.inc` fails it until its entry is written. A link out of this repository is an absolute URL to the
   GitHub mirror, pinned to a tag (`https://github.com/jeffersonjhunt/<repo>/blob/v1.0/...`).
-- **Everything:** `tools/check.sh` runs the ROM's sums, the book's check and the clock check, and fails if any
+- **Everything:** `tools/check.sh` runs the ROM's sums, the book's check and the two clock checks, and fails if any
   fails. Run it before a commit lands.

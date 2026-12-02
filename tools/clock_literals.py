@@ -8,10 +8,11 @@ The ROM's clock is HZ in backplane/bios/backplane.inc. Before step 6 the sources
 so a clock change would have to find them all. This finds a new one: the old clock's figures and the new one's
 (7,159,090 and 8,181,818 Hz; a millisecond, 7,159 or 8,181; a 60th of a second, 119,318 or 136,363; the video
 card's frame, 119,437 or 136,499), in any spelling (7159090, 7'159'090, 7_159_090, 7,159,090), in the code of
-the files git tracks under backplane/. Comments are prose and not looked at (the book and the design
+the files git tracks under backplane/ and machine/ (the machine file's clock lines count in master ticks). Comments are prose and not looked at (the book and the design
 record say what the clock was).
 
-ALLOWED are the places the figure is meant: the constant itself, and a chip with its own clock that happens to be
+ALLOWED are the places the figure is meant: the constants themselves (HZ, and oo1_clock.h, the hardware's record of
+the clocks, which tools/check_clock.py holds to HZ and the machine file), and a chip with its own clock that happens to be
 the same (the ES5503's). Cut from 6502's tools/clock_literals.py at the split (6502 836e0a05), which also scanned
 the emulator and OODOS; each of those repositories keeps its own.
 """
@@ -23,12 +24,13 @@ import subprocess
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCOPE = ["backplane/"]
+SCOPE = ["backplane/", "machine/"]
 SKIP: list = []
 CODE = {".h": "c", ".hpp": "c", ".cpp": "c", ".c": "c", ".ts": "c", ".mjs": "c", ".js": "c",
-        ".py": "py", ".s": "asm", ".inc": "asm", ".cfg": "asm"}
+        ".py": "py", ".machine": "py", ".s": "asm", ".inc": "asm", ".cfg": "asm"}
 ALLOWED = {
     "backplane/bios/backplane.inc": "HZ, the ROM's constant",
+    "machine/oo1_clock.h": "NATIVE_HZ and APPLE_HZ, the hardware's record of the clocks (tools/check_clock.py)",
     "backplane/bios/splash/docsamples.py": "the ES5503's own clock, for the splash's samples",
 }
 SEP = r"[',_]?"

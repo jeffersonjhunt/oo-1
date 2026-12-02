@@ -14,7 +14,8 @@ Writing code for it? Read [AGENTS.md](AGENTS.md) first; the book is in [docs/](d
 |---|---|
 | [`backplane/bios/`](backplane/bios/) | the ROM BIOS: boot, the Woz Monitor, the video demo, the SD card boot, Apple II mode, the diagnostics, the boot splash; `backplane.inc` names every register |
 | [`backplane/oohw/`](backplane/oohw/) | the hardware library the ROM's diagnostics (and OODOS's SYSINFO) share |
-| [`machine/backplane.machine`](machine/backplane.machine) | the machine definition the emulator loads: the device map and the ROM |
+| [`machine/backplane.machine`](machine/backplane.machine) | the machine definition the emulator loads: the clocks, the device map and the ROM |
+| [`machine/oo1_clock.h`](machine/oo1_clock.h) | the hardware's record of the clocks: OSC, native mode's ratio, `NATIVE_HZ`, `APPLE_HZ` |
 | [`hw/`](hw/) | the design record: [design.md](hw/design.md) (the bus, the north bridge, every card), the clock, the console, the modules, the video card's KiCad and pin map, the diagnostics, the OO-AP expansion, the roadmap |
 | [`docs/`](docs/README.md) | the [OO-1 Technical Reference](docs/oo1-technical-reference/README.md) and its check |
 | [`release/1.0/`](release/1.0/SHA256SUMS) | the sha256 of each ROM file as released at 1.0 |
@@ -38,13 +39,15 @@ the boot splash's assets ([backplane/bios/splash/README.md](backplane/bios/splas
 tools/check.sh
 ```
 
-runs the three checks, and fails if any fails:
+runs the four checks, and fails if any fails:
 
 - the ROM, built afresh, matches [`release/1.0/SHA256SUMS`](release/1.0/SHA256SUMS);
 - `make -C docs check`: the Technical Reference against `backplane.inc` and the BIOS sources it lists, then the
   check's own tests;
-- [`tools/clock_literals.py`](tools/clock_literals.py): no clock figure written out in the ROM's sources where it
-  should come from `backplane.inc`.
+- [`tools/clock_literals.py`](tools/clock_literals.py): no clock figure written out in the ROM's sources (or
+  `machine/`) where it should come from `backplane.inc`;
+- [`tools/check_clock.py`](tools/check_clock.py): `machine/oo1_clock.h`, `backplane.inc`'s `HZ` and the machine
+  file's `clock` lines agree.
 
 ## Status: 1.0
 
