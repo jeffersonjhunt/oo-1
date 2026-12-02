@@ -66,7 +66,9 @@ from the master by the north bridge (revision 4):
 Until the switch the oscillator was the 14.31818 MHz crystal itself, native mode its ÷2, 7.15909 MHz (139.7 ns), and
 Apple II mode its ÷14 with every 65th ÷16; the decisions below that name ÷2 are that design's, kept as the record
 where clock-8mhz.md hasn't replaced them. The emulator counts native mode as 7 OSC clocks in 4 cycles
-(`oo1_clock.h`), the ROM and OODOS by `HZ` (backplane.inc), and a program reads the clock from function 80's `FT_INFO`.
+(`oo1_clock.h`, now [`machine/oo1_clock.h`](../machine/oo1_clock.h), the hardware's record, held to `HZ` and the machine
+file's `clock` lines by `tools/check_clock.py`), the ROM and OODOS by `HZ` (backplane.inc), and a program reads the
+clock from function 80's `FT_INFO`.
 
 - **Decided: the design targets ÷2.** At 140 ns per cycle the read budget is about 100 ns. Flash, RAM on the
   backplane, logic analysers and long wires all work with no wait states. **On the new bus (B0, review round 1)**
@@ -447,8 +449,9 @@ read must not be interrupted by another reader**: OODOS reads all four with inte
 
 **TBSUB** is how far into the current millisecond the latch was taken, in native cycles since the tick (the clock's
 question 6, decided with revision 4): 0-8,181 at 8.18 MHz, 0-7,159 at 7.16 MHz, where it was the divider's count of
-OSC clocks since the last tick, halved. The emulator gives OSC clocks since the tick × 4 ÷ 7, 0-8,182: its highest
-reading, in the cycle holding the next tick, is one more than a counter of native cycles would show. It is for OODOS's debug build, which times hooks by it in place of
+OSC clocks since the last tick, halved. The emulator (ooe-6502 v1.0) gives OSC clocks since the tick × 4 ÷ 7, 0-8,182:
+its highest reading, in the cycle holding the next tick, is one more than a counter of native cycles would show, a bug
+in the emulator fixed in its phase B (the question closed 2026-12-01). It is for OODOS's debug build, which times hooks by it in place of
 timer 1 ([below](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#the-debug-builds-hook-costs)).
 
 ##### The time to the millisecond #####

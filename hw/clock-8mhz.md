@@ -2,8 +2,9 @@
 
 **The clock: decided (the owner, 2026-11-27): 8.18 MHz is the design. Built (2026-11-28, [the roadmap](roadmap.md),
 phase 2, step 6, `feat/clock-818`):** the emulator, the ROM (BIOS 0.26) and OODOS (0.24, OOLIB interface 23) run at
-8,181,818 Hz, with the cycle budgets re-pinned once, as records. The emulator's one constant is
-`emulator/components/devices/include/oo1_clock.h` (seven OSC clocks in four native cycles), the ROM's and OODOS's
+8,181,818 Hz, with the cycle budgets re-pinned once, as records. The hardware's record of the clocks is
+[`machine/oo1_clock.h`](../machine/oo1_clock.h) (seven OSC clocks in four native cycles; the emulator's header until
+ooe-6502 reads the machine file's `clock` lines, which `tools/check_clock.py` holds to it and to `HZ`), the ROM's and OODOS's
 `HZ` in `backplane/bios/backplane.inc`, the page's `NATIVE_HZ` in `machine-port.ts`; `FT_INFO` reports the clock at
 +5-8. [What changes where](#what-changes-where) lists the documents' edits, made with it.
 
@@ -296,8 +297,9 @@ them. Question 10 is new and open.
 5. **The cache and /WAIT on the video card, and the 3.3 V RAM card.** Decided: **approved as the way to 8.18 MHz**
    with no wait states. Their status in this document is decided.
 6. **TBSUB at 8.18 MHz.** Decided: **TBSUB counts native cycles** from the master (0–8,181), as its name in
-   `backplane.inc` says. *The emulator (built):* OSC clocks since the tick × 4 ÷ 7, whose highest reading, in the
-   cycle holding the next tick, is 8,182: one more than the hardware's counter would show (open, for the owner). North bridge revision 4 carries it
+   `backplane.inc` says. **Closed (the owner, 2026-12-01): TBSUB reads 0–8,181, the design's range.** The emulator
+   at ooe-6502 v1.0 gives OSC clocks since the tick × 4 ÷ 7, whose highest reading, in the cycle holding the next
+   tick, is 8,182: a bug in the emulator, not the design, fixed in ooe-6502's phase B (B-3a). North bridge revision 4 carries it
    ([design.md, "The clock in revision 4"](design.md#the-clock-in-revision-4)).
 7. **The I²C address.** The Si5351A's usual address is `$60`, and so is the ATECC608B's as shipped; both are on the
    bridge's bus. Decided: **check both datasheets, then order the Si5351A at another address** (`$61`, say), with

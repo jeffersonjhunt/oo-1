@@ -1647,8 +1647,8 @@ R, from MS0's latch.
 #### Bits
 
 All: bits 7–0 of how far into the current millisecond the latch was taken, in native cycles since the tick,
-0–8,182 in the emulator: the oscillator clocks since the tick × 4 ÷ 7. The hardware's
-revision 4 counts native cycles from the master, 0–8,181 ([hw/clock-8mhz.md](../../hw/clock-8mhz.md#open-questions), question 6).
+0–8,181: revision 4 counts native cycles from the master. The emulator at ooe-6502 v1.0 reads 0–8,182 (the
+oscillator clocks since the tick × 4 ÷ 7), a bug in the emulator fixed in its phase B ([hw/clock-8mhz.md](../../hw/clock-8mhz.md#open-questions), question 6).
 
 #### Reset
 
