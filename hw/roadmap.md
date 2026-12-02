@@ -130,11 +130,13 @@ The order matters. Freed memory comes first, then the DMA work that spends it, t
    and re-pin the cycle budgets once, as records ([clock-8mhz.md](clock-8mhz.md#software)). Function 15's figures
    (O6) are re-measured with them, and MODE's TURBO bit (H2) becomes reserved for a 10.23 MHz setting.
    **DONE 2026-11-28** on `feat/clock-818` (ROM BIOS 0.26, OODOS 0.24, OOLIB interface 23): one constant each side
-   (`oo1_clock.h`; `HZ` in backplane.inc; the page's `NATIVE_HZ`), guarded by test_clock and test_clock_literals;
+   (`oo1_clock.h`, now oo-1's [`machine/oo1_clock.h`](../machine/oo1_clock.h); `HZ` in backplane.inc; the page's
+   `NATIVE_HZ`), guarded by test_clock and test_clock_literals;
    native mode at 8,181,818 Hz; `FT_INFO`'s +5-8 the clock; the budgets re-pinned once (no instruction-cycle figure
    moved); O6 re-measured; TURBO reserved for 10.23 MHz ([oodos.md, "OODOS 0.24"](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#oodos-024-the-818-mhz-clock)).
    Left after it: the TL16C552A's `set_cpu_hz` (a small follow-up, the owner's answer 5); TBSUB's 8,182 against the
-   design's 0-8,181 ([clock-8mhz.md](clock-8mhz.md#open-questions), question 6).
+   design's 0-8,181 ([clock-8mhz.md](clock-8mhz.md#open-questions), question 6; closed 2026-12-01 as 0-8,181, the
+   emulator's 8,182 a bug fixed in ooe-6502's phase B).
 7. **O2: the interface audit** (M), last, over what the steps above produced.
 
 ## Phase 3: GW-BASIC 7g

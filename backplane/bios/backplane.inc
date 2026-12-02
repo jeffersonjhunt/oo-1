@@ -39,8 +39,8 @@ NB_MAP          = NB + $25             ; bit 0, AP8: bank 8 goes to the video ca
 NB_MAP_AP8      = $01
 ; The CPU's clock in native mode, PHI2 in whole Hz: OSC (14.31818 MHz) x 4 / 7, 8,181,818 (hw/clock-8mhz.md; the
 ; roadmap's phase 2, step 6: 7,159,090, OSC / 2, before it). The one copy the ROM and OODOS count time by: a delay loop's count,
-; a cycle count that stands for a millisecond or a frame, derive from it. The emulator's is oo1_clock.h's
-; clock::NATIVE_HZ, the same number (test_clock). A plain number: docs/tools/check_docs.py reads this file.
+; a cycle count that stands for a millisecond or a frame, derive from it. The hardware's record is machine/oo1_clock.h's
+; clock::NATIVE_HZ, the same number (tools/check_clock.py). A plain number: docs/tools/check_docs.py reads this file.
 HZ              = 8181818
 NB_ID_V4        = $D4                  ; revision 4, the only one: revision 3's registers, the mirror, the divider, the shadow
 ; From revision 3 (hw/design.md, "The north bridge, revision 4"). MS0 and SEC latch when read, and RNGDATA gives
