@@ -10,7 +10,7 @@ hw/design.md ("Boot splash") is the spec; this folder makes its data.
 
 | File | What it is |
 |---|---|
-| `OOE_Logo_WHT_1920-1080.png` | The logo, white on transparent. Everything else comes from it |
+| `OOE_Logo_WHT_1920-1080.png` | The logo, white on transparent. Everything else comes from it. All rights reserved, not MIT ([LOGO-NOTICE.md](../../../LOGO-NOTICE.md)) |
 | `splashgen.py` | The video card's splash ROM from the logo, and the reference model of the card's splash engine (`Rom.render_frame()`) |
 | `stamp.py` | The VINTAGE FAST stamp's imprint: a bordered box, the words in Phillip Cavette's freeware stamp face "4990810", tilted, unevenly inked. `--monoline` sets them in a face drawn to match the wordmark instead |
 | `fonts/4990810_.TTF` | That face. Not in git (freeware, but not ours to pass on): fontsc.com has it, and the build stops and says so if it's missing |
