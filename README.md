@@ -76,3 +76,6 @@ maps each 6502 commit to its counterpart here (or its nearest kept ancestor).
 MIT ([LICENSE](LICENSE)). The ROM's font, `backplane/bios/font/vga8x16.bin`, is under CC BY-SA 4.0
 ([its licence](backplane/bios/font/LICENSE-CC-BY-SA-4.0.txt), [its notes](backplane/bios/font/README.md)). The One Off Endeavors
 logo and the splash image made from it are not MIT: all rights reserved ([LOGO-NOTICE.md](LOGO-NOTICE.md)).
+
+[THIRD-PARTY.md](THIRD-PARTY.md) lists the third-party material here: what, from where, under which licence, in which
+folder.
