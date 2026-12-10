@@ -1,9 +1,9 @@
 # OO-1: everything still open (inventory, 2026-11-27)
 
-Baseline: 6502 main 25b1f761 (OODOS 0.18, BIOS 0.22, sound card rev 3, firmware 1.1), live on the site
-(ooe-site main b5a45c1). Read only; nothing changed. Sources: the memory files, hw/*.md, hw/future/*.md, docs/,
+Baseline: 6502 main 25b1f761 (OODOS 0.18, BIOS 0.22, sound card rev 3, firmware 1.1), live on the site.
+Read only; nothing changed. Sources: the memory files, hw/*.md, hw/future/*.md, docs/,
 the test suites, code comments, the scratchpad's recent records (sound/, cleanup/, s3/, fn20/, ooamp/, release018/,
-mp3join/), and git (6502, ooamp, ooe-site).
+mp3join/), and git (6502, ooamp).
 
 Fields: **what** / **status** / **deps** (needs -> ; <- needed by) / **size** (S, M, L) / **where** / **1.0?**
 (yes = recorded as a 1.0 gate; rec = I recommend it before 1.0, not recorded as a gate; no).
@@ -317,7 +317,7 @@ where"), with the emulator's switch. Deps: -> H1, the clock's switch (roadmap ph
 
 **R1. DONE 2026-11-27:** fix/card-lifegfx merged (main 341194eb); every basic/ program goes on the card by default.
 
-**R2. DONE 2026-11-27:** the page's old-version notes removed, live on prod (ooe-site a4d3d7a).
+**R2. DONE 2026-11-27:** the page's old-version notes removed, live on prod.
 
 **R3. DROPPED (the owner, 2026-11-27):** GitHub is updated daily from the local Gitea by a sync job, so the site's GitHub links are current. (The local `github` remote's refs were simply stale.)
 
@@ -334,7 +334,7 @@ memory ooamp-port.md. 1.0: no.
 
 **R6. The OODOS 1.0 site release.** The full tier if the emulator's C++ changed, staging, rollback drill, and prod
 from the main session. Status: next, after `feat/oodos-1-0` merges (the quick tier: no emulator C++ changed).
-Deps: -> O1, R4. Size: M. Where: memory ooe-site-emulator.md, test-tiers.md. 1.0: is its
+Deps: -> O1, R4. Size: M. Where: memory (the site release's notes), test-tiers.md. 1.0: is its
 release.
 
 ## Tests and tooling (9)
