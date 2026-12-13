@@ -8,6 +8,19 @@ This repository is **OO-1 1.0**: the hardware and ROM BIOS 0.26 as frozen when O
 split from the 6502 repository on 2026-12-01). New machines are the OO-2's, in the oo-2 repository; ideas from here
 are ported there, never linked.
 
+## Where work is tracked
+
+- **Plans, designs, decisions and the backlog live in Gitea, not in this repository.** Each piece of work is an
+  issue in the repository whose code it changes, on the OOCS project board, with its scope, who it's assigned to,
+  what it waits on (its dependencies) and its milestone. A long design is a page in the oocs wiki, linked from its
+  issue. The owner's decisions are recorded in the issue, quoted, with the date. Finished plans are listed in the
+  wiki's archive index; git history keeps them.
+- **This repository keeps what belongs with the code:** the code and its tests, the README and CHANGELOG, the
+  guides and references, the specs and frozen interfaces, and this file.
+- **A branch names its issue** (`feat/123-short-name`), and its pull request says `Closes #123`. `main` is
+  protected: the owner merges pull requests, as merge commits, and is the only one who pushes to it.
+- New issues use the templates in `.gitea/ISSUE_TEMPLATE/`.
+
 ## Which book
 
 - **The BIOS, a driver, or code on the bare machine or in ROM:** the
