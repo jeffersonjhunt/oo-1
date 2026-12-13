@@ -1,6 +1,6 @@
 # 8 MHz, the Video Card's Aperture, and 3.3 V RAM #
 
-**The clock: decided (the owner, 2026-11-27): 8.18 MHz is the design. Built (2026-11-28, [the roadmap](roadmap.md),
+**The clock: decided (the owner, 2026-11-27): 8.18 MHz is the design. Built (2026-11-28, [the roadmap](https://github.com/jeffersonjhunt/oo-1/blob/4411d1cc93b821c1b467d9cdcb22d1f594bb69f2/hw/roadmap.md),
 phase 2, step 6, `feat/clock-818`):** the emulator, the ROM (BIOS 0.26) and OODOS (0.24, OOLIB interface 23) run at
 8,181,818 Hz, with the cycle budgets re-pinned once, as records. The hardware's record of the clocks is
 [`machine/oo1_clock.h`](../machine/oo1_clock.h) (seven OSC clocks in four native cycles; the emulator's header until

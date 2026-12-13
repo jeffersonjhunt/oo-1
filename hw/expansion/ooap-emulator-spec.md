@@ -5,7 +5,7 @@ MBF64 formats (the OO-1 GW-BASIC is a translation of Microsoft's, not a 6502 Mic
 Revised 2026-11-27 for the new bus: module ID 5 as a normal card (a slot or the expansion bus), DMA by module ID on
 a channel OODOS assigns with WIDE words on VDATA, /WAIT for wait states, the 8.18 MHz design clock, vector memory's
 proposed range at `$E40000`, and the machine wiring corrected to today's emulator (the owner's decisions,
-[hw/roadmap.md](../roadmap.md#decided-and-still-open)).
+[hw/roadmap.md](https://github.com/jeffersonjhunt/oo-1/blob/4411d1cc93b821c1b467d9cdcb22d1f594bb69f2/hw/roadmap.md#decided-and-still-open)).
 Revised 2026-11-27 for the owner's answers to the design's open questions ("recommendations as listed"): vector
 memory at `$E40000`–`$E7FFFF`, so the `ooapmem` line is built; /WAIT for wait states; no option ROM; channel 4
 under OODOS ([hw/oodos.md, the DMA campaign's decisions](https://github.com/jeffersonjhunt/oodos/blob/v1.0/hw/oodos.md#the-dma-campaigns-decisions), open question 6).
