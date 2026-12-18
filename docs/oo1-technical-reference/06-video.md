@@ -237,7 +237,7 @@ flip shows on the next frame; written in the vertical blank, a frame later.
 
 hw/design.md, "Video" ([`hw/design.md:556`](../../hw/design.md#video)), puts a copy of the whole 512-byte table at
 about 72 µs. The DMA controller takes two cycles a byte for a memory-to-memory copy into the aperture
-(`DmaController::transfer()` in `emulator/components/devices/dma_controller.cpp`), so it is about 125 µs at 8.18 MHz.
+(`DmaController::transfer()` in ooe-6502's `components/devices/dma_controller.cpp`), so it is about 125 µs at 8.18 MHz.
 With WIDE and both addresses even it takes two cycles a word, 1 + 512 cycles, about 63 µs; through the port it is
 514 cycles, also about 63 µs.
 
@@ -331,7 +331,7 @@ CGA:            RGB     $0, $0, $0     ; black
 
 hw/design.md, "Video registers" ([`hw/design.md:626–627`](../../hw/design.md#video-registers)), has the card copy
 the 512 bytes into its own RAM when PALBASE changes. The emulator reads them from card memory for every line
-instead (`emulator/components/devices/video_card.cpp:479–483`), which is what lets a DMA fade show with no PALBASE
+instead (ooe-6502's `components/devices/video_card.cpp:479–483`), which is what lets a DMA fade show with no PALBASE
 write.
 
 ## Video memory
@@ -541,7 +541,7 @@ back to ISR as 1s, which clears them; until it does, /IRQ stays low
   never interrupts there.
 
 hw/design.md's register table ([`hw/design.md:606`](../../hw/design.md#video-registers)) says any pending ISR bit
-pulls IRQH. The card interrupts on ISR AND IEN (`emulator/components/devices/include/video_card.h:259`), as the
+pulls IRQH. The card interrupts on ISR AND IEN (ooe-6502's `components/devices/include/video_card.h:259`), as the
 same section's later list says ([`hw/design.md:652`](../../hw/design.md#video-registers)).
 
 <a id="revision-2-card-memory"></a>

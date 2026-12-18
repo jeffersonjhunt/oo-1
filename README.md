@@ -16,7 +16,7 @@ Writing code for it? Read [AGENTS.md](AGENTS.md) first; the book is in [docs/](d
 | [`backplane/oohw/`](backplane/oohw/) | the hardware library the ROM's diagnostics (and OODOS's SYSINFO) share |
 | [`machine/backplane.machine`](machine/backplane.machine) | the machine definition the emulator loads: the clocks, the device map and the ROM |
 | [`machine/oo1_clock.h`](machine/oo1_clock.h) | the hardware's record of the clocks: OSC, native mode's ratio, `NATIVE_HZ`, `APPLE_HZ` |
-| [`hw/`](hw/) | the design record: [design.md](hw/design.md) (the bus, the north bridge, every card), the clock, the console, the modules, the video card's KiCad and pin map, the diagnostics, the OO-AP expansion, the roadmap |
+| [`hw/`](hw/) | the design record: [design.md](hw/design.md) (the bus, the north bridge, every card), the clock, the console, the modules, the video card's KiCad and pin map, the diagnostics, the OO-AP expansion |
 | [`docs/`](docs/README.md) | the [OO-1 Technical Reference](docs/oo1-technical-reference/README.md) and its check |
 | [`release/1.0/`](release/1.0/SHA256SUMS) | the sha256 of each ROM file as released at 1.0 |
 
@@ -49,7 +49,8 @@ runs the four checks, and fails if any fails:
 
 ## Status: 1.0
 
-This is OO-1 1.0, tagged `v1.0`: the hardware and ROM BIOS 0.26 as frozen when OODOS 1.0 shipped (2026-12-01).
+This is OO-1 1.0.1, tagged `v1.0.1`: 1.0's hardware and ROM BIOS 0.26 as frozen when OODOS 1.0 shipped (tag `v1.0`,
+2026-12-01), unchanged, with the machine file's clock lines and the clock record (`machine/oo1_clock.h`) added.
 The ROM's entry points as released at 1.0 change only through the owner. New machines are the OO-2's, in their
 own repository.
 
