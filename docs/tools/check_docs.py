@@ -2,9 +2,7 @@
 """The Technical Reference's drift check (docs/README.md, "Checking the book").
 
     python3 -I -B docs/tools/check_docs.py              # check; exit 1 on any failure
-    python3 -I -B docs/tools/check_docs.py --coverage   # and list what isn't written yet
     python3 -I -B docs/tools/check_docs.py --write-index  # regenerate docs/index/registers.json
-    python3 -I -B docs/tools/check_docs.py --prune     # and take what is written now off unwritten.txt
 
 Checks, against the sources the book describes:
 
@@ -12,8 +10,6 @@ Checks, against the sources the book describes:
     $C000-$C7FF) has an entry in the Technical Reference, and every register
     entry's address and equates are an equate's, and its Module the module's
     ID and name (MODULES);
-  - an entry not written yet is named in docs/tools/unwritten.txt, and a name
-    there that is written now (or names nothing) fails, so the list shrinks;
   - entries follow their template's headings (docs/templates/register.md), in
     order;
   - every anchor the index names exists; no anchor twice; every relative link
@@ -61,8 +57,6 @@ class Check:
         self.docs = os.path.join(root, "docs")
         self.failures = []
         self.counts = {}
-        self.prune = False
-        self.pruned = set()  # unwritten.txt's lines written now, for --prune to take off
 
     def fail(self, where, what):
         self.failures.append(f"{where}: {what}")
@@ -230,7 +224,7 @@ class Check:
 
     # ---- the checks -------------------------------------------------------------------------
 
-    def run(self, coverage=False, write_index=False):
+    def run(self, write_index=False):
         self._anchor_cache = {}
         regs = self.equates()
         addrs = {}
@@ -261,57 +255,16 @@ class Check:
         if n_entries == 0:
             self.fail("check_docs", "examined no entries")
 
-        # What should exist, what is allowlisted
+        # What should exist
         expected = {f"reg-{a:04x}" for a in addrs}
-        unwritten = self.unwritten()
         for anchor in sorted(expected - set(written), key=sort_key):
-            if anchor not in unwritten:
-                self.fail("coverage", f"no entry {anchor} ({', '.join(addrs.get(int(anchor[4:], 16), ['?']))}), "
-                                      f"and it isn't in docs/tools/unwritten.txt")
-        for anchor, n in sorted(unwritten.items(), key=lambda kv: sort_key(kv[0])):
-            if anchor in written and self.prune:
-                self.pruned.add(n)
-            elif anchor in written:
-                self.fail(f"docs/tools/unwritten.txt:{n}", f"{anchor} is written now: take it off the list")
-            elif anchor not in expected:
-                self.fail(f"docs/tools/unwritten.txt:{n}", f"{anchor} names nothing in the sources")
-        self.counts["unwritten"] = len(unwritten)
-        if self.pruned:
-            path = os.path.join(self.docs, "tools", "unwritten.txt")
-            lines = self.read(path).splitlines(keepends=True)
-            with open(path, "w", encoding="utf-8") as f:
-                f.writelines(l for k, l in enumerate(lines, 1) if k not in self.pruned)
-            print(f"pruned {len(self.pruned)} written entries from docs/tools/unwritten.txt")
-            self.counts["unwritten"] -= len(self.pruned)
+            self.fail("coverage", f"no entry {anchor} ({', '.join(addrs.get(int(anchor[4:], 16), ['?']))})")
 
         self.links_and_listings(files)
         self.status_tags()
         self.index(regs, written, write_index)
 
-        if coverage:
-            done = sorted(written, key=sort_key)
-            todo = sorted(unwritten, key=sort_key)
-            print(f"registers: {len(done)} written, {len(todo)} to write")
-            if done:
-                print("  written: " + " ".join(done))
-            if todo:
-                print("  to write: " + " ".join(todo))
         return self.report()
-
-    def unwritten(self):
-        """unwritten.txt's entries: {anchor: line}."""
-        path = os.path.join(self.docs, "tools", "unwritten.txt")
-        out = {}
-        for n, line in enumerate(self.read(path).splitlines(), 1):
-            line = line.split("#", 1)[0].strip()
-            if not line:
-                continue
-            if not ENTRY_ID.match(line):
-                self.fail(f"docs/tools/unwritten.txt:{n}", f"{line} isn't a register entry's anchor")
-            elif line in out:
-                self.fail(f"docs/tools/unwritten.txt:{n}", f"{line} twice")
-            out[line] = n
-        return out
 
     def entry(self, e, where, template, regs, addrs):
         if e["heading"] is None:
@@ -543,7 +496,7 @@ class Check:
     def report(self):
         c = self.counts
         print(f"check_docs: {c.get('equates', 0)} I/O equates at {c.get('addresses', 0)} addresses; "
-              f"{c.get('files', 0)} Markdown files, {c.get('entries', 0)} entries, {c.get('unwritten', 0)} unwritten, "
+              f"{c.get('files', 0)} Markdown files, {c.get('entries', 0)} entries, "
               f"{c.get('links', 0)} links, {c.get('listings', 0)} listings, {c.get('sections', 0)} Technical "
               f"Reference sections")
         for f in self.failures:
@@ -561,14 +514,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
                     help="the repository (default: this script's)")
-    ap.add_argument("--coverage", action="store_true", help="list what is written and what isn't yet")
     ap.add_argument("--write-index", action="store_true", help="regenerate docs/index/registers.json from the entries")
-    ap.add_argument("--prune", action="store_true",
-                    help="take the entries written now off docs/tools/unwritten.txt, then check")
     args = ap.parse_args()
     check = Check(os.path.abspath(args.root))
-    check.prune = args.prune
-    return check.run(coverage=args.coverage, write_index=args.write_index)
+    return check.run(write_index=args.write_index)
 
 
 if __name__ == "__main__":

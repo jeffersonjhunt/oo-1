@@ -42,10 +42,8 @@ tools/check.sh
 runs the four checks, and fails if any fails:
 
 - the ROM, built afresh, matches [`release/1.0/SHA256SUMS`](release/1.0/SHA256SUMS);
-- `make -C docs check`: the Technical Reference against `backplane.inc` and the BIOS sources it lists, then the
-  check's own tests;
-- [`tools/clock_literals.py`](tools/clock_literals.py): no clock figure written out in the ROM's sources (or
-  `machine/`) where it should come from `backplane.inc`;
+- `make -C docs check`: the Technical Reference against `backplane.inc` and the BIOS sources it lists (and the
+  check's own tests, `make -C docs test`, when the check has changed);
 - [`tools/check_clock.py`](tools/check_clock.py): `machine/oo1_clock.h`, `backplane.inc`'s `HZ` and the machine
   file's `clock` lines agree.
 
