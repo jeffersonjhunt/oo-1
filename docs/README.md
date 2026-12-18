@@ -46,8 +46,7 @@ may have its own `#####` headings; they are part of that field.
 
 1. Copy the template's block into the right chapter, in order of address.
 2. Fill in every heading. Take the facts from the code and its tests, and the reasons from hw/.
-3. Take its anchor off [tools/unwritten.txt](tools/unwritten.txt), by hand or with `make -C docs prune`.
-4. `make -C docs index`, then `make -C docs check`.
+3. `make -C docs index`, then `make -C docs check`.
 
 Every register the emulator decodes has an equate in `backplane.inc`, so its entry has the one source of truth the
 check reads. A register that is designed but not emulated gets no equate until the emulator has it; its chapter
@@ -77,10 +76,9 @@ isn't one of these two, and a code block under an entry's `#### Example` with no
 ## Checking the book
 
 ```sh
-make -C docs check      # the check, then its own negative cases
-make -C docs coverage   # what is written, and what isn't yet
+make -C docs check      # the check
+make -C docs test       # its own negative cases, when the check changes
 make -C docs index      # regenerate index/registers.json
-make -C docs prune      # take what is written now off tools/unwritten.txt, then check
 ```
 
 [tools/check_docs.py](tools/check_docs.py) (Python 3's standard library, run as `python3 -I -B`) checks:
@@ -98,12 +96,11 @@ make -C docs prune      # take what is written now off tools/unwritten.txt, then
 It prints how many equates, files, entries, links, listings and sections it examined, and fails if it found none of
 any: a check that examined nothing hasn't passed.
 
-**What isn't written yet** is listed in [tools/unwritten.txt](tools/unwritten.txt), one anchor a line. A missing
-entry fails the check unless it's listed there; a listed one that has been written, or that names nothing in
-backplane.inc, fails it too, so the list only shrinks. It is empty: G2 wrote every register. An equate added to
-backplane.inc fails the check until it gets an entry or a line on the list.
+Every register is written (G2 wrote them all), so an equate added to backplane.inc fails the check until it gets
+an entry.
 
 [tools/test_check_docs.py](tools/test_check_docs.py) is the check's own test: it copies the tree, breaks the copy
-one way at a time (an equate with no entry, an entry for one that doesn't exist, a wrong heading, a stale index, a
-broken link, a listing that isn't its file, and so on) and expects each to fail with its message. `make check` runs
-both, and so does [tools/check.sh](../tools/check.sh).
+one way at a time, one case for each kind of thing the check finds (an equate with no entry, an entry for one that
+doesn't exist, a wrong heading, a stale index, a broken link, a listing that isn't its file, and so on), and expects
+each to fail with its message. `make test` runs it, and [tools/check.sh](../tools/check.sh) does when
+`docs/tools/` has changed.

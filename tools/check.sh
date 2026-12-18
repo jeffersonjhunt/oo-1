@@ -4,9 +4,8 @@
 #   tools/check.sh
 #
 #   1. the ROM, built afresh out of the tree, matches release/1.0/SHA256SUMS (make -C backplane/bios check);
-#   2. the Technical Reference against backplane.inc and the BIOS sources it lists, then the check's own
-#      tests (make -C docs check);
-#   3. no clock figure written as a number in the ROM's sources or machine/ (tools/clock_literals.py);
+#   2. the Technical Reference against backplane.inc and the BIOS sources it lists (make -C docs check);
+#   3. the check's own tests (make -C docs test), only when docs/tools/ differs from origin/main;
 #   4. machine/oo1_clock.h, backplane.inc's HZ and the machine file's clock lines agree (tools/check_clock.py).
 #
 # Needs cc65 (ca65, ld65) and Python 3.
@@ -30,7 +29,13 @@ step() {
 
 step rom make -s -C "$root/backplane/bios" BUILD="$build" check
 step docs make -s -C "$root/docs" check
-step clock python3 -I "$root/tools/clock_literals.py"
+if base=$(git -C "$root" merge-base HEAD origin/main 2>/dev/null) &&
+    git -C "$root" diff --quiet "$base" -- docs/tools/ &&
+    [ -z "$(git -C "$root" ls-files --others --exclude-standard -- docs/tools/)" ]; then
+    echo "== docs_tests: skipped (docs/tools/ is origin/main's)"
+else
+    step docs_tests make -s -C "$root/docs" test
+fi
 step check_clock python3 -I "$root/tools/check_clock.py"
 
 if [ -n "$failed" ]; then

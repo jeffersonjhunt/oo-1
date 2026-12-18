@@ -1,5 +1,0 @@
-# Entries not written yet, one anchor a line (docs/README.md, "Checking the book").
-#
-# check_docs.py lets an entry backplane.inc calls for (reg- and the address in lower-case hex)
-# be missing only if it is here, and fails on an anchor here that is written now (take it off)
-# or that names nothing in backplane.inc. G2 wrote every register, so the list is empty.
