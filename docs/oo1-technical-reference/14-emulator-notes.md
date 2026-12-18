@@ -8,10 +8,10 @@ The design record, for the reasons: [hw/design.md, "Emulator"](../../hw/design.m
 
 Status: **emulated**
 
-The emulator ([emulator/](https://github.com/jeffersonjhunt/ooe-6502/tree/v1.0)) builds a machine from a plain-text file, one line per chip, so a memory
+The emulator ([ooe-6502](https://github.com/jeffersonjhunt/ooe-6502/tree/v1.0)) builds a machine from a plain-text file, one line per chip, so a memory
 map can be read and diffed like a schematic. The format is in
 [`machine.h`](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/components/machine/include/machine.h). Five files are in
-[emulator/machines/](https://github.com/jeffersonjhunt/ooe-6502/tree/v1.0/machines):
+[ooe-6502's machines/](https://github.com/jeffersonjhunt/ooe-6502/tree/v1.0/machines):
 
 | File | The machine | CPU |
 |---|---|---|
@@ -32,6 +32,7 @@ Each line of `backplane.machine` is a part of the OO-1:
 | Line | What it fits |
 |---|---|
 | `cpu w65c02s` | the CPU |
+| `clock master hz=6300000000/22`, then `clock osc`, `cpu`, `apple`, `disk2` | the clocks, from 1.0.1, in the emulator's master ticks: the master stated (the loader refuses another), then OSC 20 ticks, native mode's CPU 35, Apple II mode's 280 with every 65th 320, and the Disk II's sequencer 140. [`machine/oo1_clock.h`](../../machine/oo1_clock.h) is the hardware's record of them, and `tools/check_clock.py` holds the two and `backplane.inc`'s `HZ` together |
 | `northbridge backplane` | the north bridge: the windows, VEC, ROM space, the I/O hole, MODE and the DS3231, with its registers at `$C680` and the clock's tick wired to /IRQ as module D ([chapter 11](11-north-bridge-and-rtc.md)). `bootsel` after it holds /BOOTSEL ([chapter 3](03-boot.md#booting-from-ram-bootsel)). The bridge is revision 4 (ID `$D4`, *proposed*), the only one, with WIN0H–WIN3H, VECH and MAP ([chapter 11](11-north-bridge-and-rtc.md#the-high-window-registers-and-map)), [the timebase](11-north-bridge-and-rtc.md#the-timebase) with its millisecond mirror and divider, [the window shadow](11-north-bridge-and-rtc.md#the-window-shadow), [the random number chip](11-north-bridge-and-rtc.md#the-random-number-chip) and [the common hole](11-north-bridge-and-rtc.md#the-common-hole). `rng_chip=locked` (the default), `unlocked` or `none` sets the random number chip the bridge finds at power-on. The chip's bytes are a fixed stream by default, the same every run, for tests; the WebUI and the terminal app take the host's random device. Any other value is refused, the token named |
 | `ram 00000-3FFFF name=ram_a` to `ram_d` | the RAM card, 1 MB at physical `$000000–$0FFFFF`, in four lines, RAM A–D, 256 KB each. Memory answers by address, so the lines carry no `module=` since B2 (*proposed*, [the 24-bit bus](#the-24-bit-bus)) |
 | `flash 00000-7FFFF space=flash name=rom_a bios.rom` | ROM A, the 512 KB flash, two chips that can be written ([below](#the-flash)), from the BIOS's image: memory `$F00000–$F7FFFF`. Its blocks 0–5, erased in `bios.rom`, take the IIe images and sets from `--apple-rom` and `--apple-chars` (since B5, *proposed*) |
@@ -466,8 +467,8 @@ monitor has to know:
 
 Status: **emulated**
 
-The terminal app's commands below are run from `emulator/`, after `cmake --preset release` and
-`cmake --build --preset release` ([emulator/README.md](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/README.md)).
+The terminal app's commands below are run from the top of an ooe-6502 checkout, after `cmake --preset release` and
+`cmake --build --preset release` ([ooe-6502's README.md](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/README.md)).
 
 ### A ROM on the bare machine
 
@@ -476,9 +477,9 @@ Status: **emulated**
 `make -C backplane/bios` builds `bios.rom`, the whole 512 KB of ROM A with the BIOS in its top 16 KB,
 `bios.rom.lbl`, its labels, and (since B5) `bios-even.rom` and `bios-odd.rom`, its even and odd bytes, a file for
 each of ROM A's two chips. Then
-`./build/release/apps/emu/emulator --machine machines/backplane.machine ../backplane/bios/bios.rom` boots it to the
-Woz Monitor on the terminal ([chapter 3](03-boot.md)). `--symbols ../backplane/bios/bios.rom.lbl` gives the debugger
-its labels.
+`./build/release/apps/emu/emulator --machine oo1/1.0/backplane.machine <oo-1>/backplane/bios/bios.rom`, with `<oo-1>`
+this repository's checkout, boots it to the Woz Monitor on the terminal ([chapter 3](03-boot.md)).
+`--symbols <oo-1>/backplane/bios/bios.rom.lbl` gives the debugger its labels.
 
 A ROM of one's own goes in the same place, as the last argument. It is the flash's image from its first byte, so it
 must be the whole 512 KB: the reset vector is in block 31, the last 16 KB, and a shorter file doesn't reach it
@@ -515,7 +516,7 @@ power-on, as the WebUI's demo card does.
 Status: **emulated**
 
 Programs are checked in the emulator's native tests, run by `ctest`
-([emulator/test/host/README.md](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/test/host/README.md)). For a program under OODOS, the rig in
+([ooe-6502's test/host/README.md](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/test/host/README.md)). For a program under OODOS, the rig in
 [`oodos_rig.h`](https://github.com/jeffersonjhunt/oodos/blob/v1.0/test/oodos_rig.h) does it: `CcpRig` boots OODOS.SYS, `put_m()` puts a `.COM`
 on `M:`, and `cmd("m:name")` types it at the prompt and returns what it printed.
 [`test_docs_examples.cpp`](https://github.com/jeffersonjhunt/oodos/blob/v1.0/test/test_docs_examples.cpp) is the smallest suite that does this,

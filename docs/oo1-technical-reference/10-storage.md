@@ -455,8 +455,8 @@ The emulator turns every image into a stream of bits for each track when it load
 
 A disk can be saved back as `.woz`, or as sectors while every track still reads as 16 ordinary ones. The terminal
 app's `--disk` puts a disk in drive 1 and keeps what is written in memory; the file isn't changed. The disks stay
-in their drives through a power cycle. `.nib`, `.d13` and `.2mg` are in the emulator's backlog
-([EMULATOR_PLAN.md](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/docs/EMULATOR_PLAN.md#backlog)).
+in their drives through a power cycle. `.nib`, `.d13` and `.2mg` aren't read (they were on the emulator's
+backlog, [EMULATOR_PLAN.md](https://github.com/jeffersonjhunt/ooe-6502/blob/v1.0/docs/EMULATOR_PLAN.md#backlog)).
 
 ### In native mode
 

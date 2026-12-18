@@ -245,7 +245,7 @@ write the image.
 
 hw/design.md says an even address, "or a write to an odd one", clears the write enable
 ([`hw/design.md:235`](../../hw/design.md#apple-ii-mode)). In the emulator a write to an odd address clears only the
-count of reads (`emulator/components/devices/apple_io.cpp:77`); writing, once on, stays on until an even address.
+count of reads (ooe-6502's `components/devices/apple_io.cpp:77`); writing, once on, stays on until an even address.
 
 ### The ROM space
 
@@ -361,7 +361,7 @@ the video card's own frame, which is VGA's 60 Hz, and the two drift against each
 
 hw/design.md has `$C019` driven by the video card, in step with the Apple timing
 ([`hw/design.md:229`](../../hw/design.md#apple-ii-mode)). The emulator computes it from the bus's cycle count in
-the north bridge's Apple I/O (`emulator/components/devices/apple_io.cpp:25`), as the same section's later list
+the north bridge's Apple I/O (ooe-6502's `components/devices/apple_io.cpp:25`), as the same section's later list
 says ([`hw/design.md:239`](../../hw/design.md#apple-ii-mode)).
 
 ## The display
@@ -512,6 +512,6 @@ Status: **emulated**
 - **The IIe's own 65C02.** The CPU is still the W65C02S, so its bit instructions (BBR, BBS, RMB, SMB), WAI and STP,
   which the IIe's 65C02 doesn't have, work in the mode too.
 
-`$C060` reads 0 in the emulator (`emulator/components/devices/apple_io.cpp:168`). hw/design.md has the cassette
+`$C060` reads 0 in the emulator (ooe-6502's `components/devices/apple_io.cpp:168`). hw/design.md has the cassette
 read `$FF` ([`hw/design.md:241`](../../hw/design.md#apple-ii-mode)), and so does the comment in
-`emulator/components/devices/include/apple_io.h:41`.
+ooe-6502's `components/devices/include/apple_io.h:41`.

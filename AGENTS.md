@@ -5,7 +5,8 @@ It is short on purpose: the [Technical Reference](docs/oo1-technical-reference/R
 [hw/](hw/) is the design record behind it.
 
 This repository is **OO-1 1.0**: the hardware and ROM BIOS 0.26 as frozen when OODOS 1.0 shipped (tag `v1.0`,
-split from the 6502 repository on 2026-12-01). New machines are the OO-2's, in the oo-2 repository; ideas from here
+split from the 6502 repository on 2026-12-01), and from 1.0.1 (tag `v1.0.1`) the machine file's clock lines and the
+clock record, with no ROM change. New machines are the OO-2's, in the oo-2 repository; ideas from here
 are ported there, never linked.
 
 ## How work is run
