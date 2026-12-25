@@ -12,14 +12,22 @@ are ported there, never linked.
 ## How work is run
 
 - This repository follows the rules across the OOCS repositories in the oocs repository's `AGENTS.md`, and the
-  **sdlc skill** (code-monkeys, 1.4.1 or later) with these settings:
+  **sdlc skill** (code-monkeys, 1.6.0 or later) with these settings:
 
   <!-- sdlc:begin -->
   tracker: gitea
   release.model: train
   roles.coordinator: claude-coord
   roles.builder: claude-builder
+  skill.min_version: 1.6.0
+  setup.roles: coordinated
+  setup.hub: oocs
+  setup.model: none
+  setup.accepted: 2026-12-25
   <!-- sdlc:end -->
+
+  `setup.hub: oocs`: what OOCS is, how its work reaches the owner and what it uses of the machine are in the
+  oocs repository's `AGENTS.md`, and are not repeated here.
 
 - **Work is tracked on the OOCS project board in Gitea:** each piece of work is an issue in the repository whose
   code it changes, a long design is a page in the oocs wiki, and the owner's decisions are quoted on the issue.
@@ -83,8 +91,9 @@ bug: where they differ, fix the book.
 
 The owner's rule: the testing effort is what limits how fast work moves, so size it to what the change can break.
 
-- **A branch, once, at its end:** `tools/check.sh`, which is quick. The machine is frozen at 1.0, so there is little else
-  to run; the emulator's tests of it are ooe-6502's.
+- **A branch, once, at its end, the gate:** `tools/check.sh`, which is quick. Its time has not been measured: write
+  it here at the next run. The machine is frozen at 1.0, so there is little else to run; the emulator's tests of it
+  are ooe-6502's.
 - **Content** (a doc line, a page's text, a plan): read your own diff, run the one check that reads it or none, push.
 - **New tests** guard behaviour someone could plausibly break in real use. Nothing pins incidental figures (sizes,
   counts, timings).
