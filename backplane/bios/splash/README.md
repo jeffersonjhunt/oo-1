@@ -23,8 +23,8 @@ hw/design.md ("Boot splash") is the spec; this folder makes its data.
 | `../../../tools/mksndflash.py` | The emulator's copy of the card's flash (`sound_flash.h`) from those two |
 | `render.py` | The preview: `preview/splash.mp4`, the picture, silent |
 
-Everything made here is committed, so the BIOS and the emulator build with cc65
-alone. After changing the logo, the stamp (`stamp.py`; its ink colour is
+Everything made here is committed, so the BIOS builds with oocc's ca65 and
+ld65 alone, and the emulator needs nothing made here. After changing the logo, the stamp (`stamp.py`; its ink colour is
 `INK_RGB` in `splashgen.py`), the motion (`START`, `scream_curve()`,
 `press_curve()`, `shake_curve()` in `splashgen.py`) or the
 sound (`soundgen.py`, `docsamples.py`, `docgen.py`):

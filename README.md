@@ -22,7 +22,10 @@ Writing code for it? Read [AGENTS.md](AGENTS.md) first; the book is in [docs/](d
 
 ## Building the ROM
 
-Needs cc65 (ca65 and ld65; the 1.0 images were built with ca65 V2.18) and Python 3.
+Needs oocc, the OOCS fork of cc65: its ca65 and ld65 (the 1.0 images were built with cc65's ca65 V2.18, and oocc's
+build them byte for byte). `OOCC` names a built oocc; without it, [tools/oocc.sh](tools/oocc.sh) fetches oocc at the
+commit [tools/oocc.pin](tools/oocc.pin) names, from the forge this checkout came from, and builds it once into a
+cache. And Python 3.
 
 ```sh
 make -C backplane/bios            # bios.rom (all 512 KB of ROM A), bios.rom.lbl, bios-even.rom, bios-odd.rom

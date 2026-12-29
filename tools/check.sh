@@ -8,7 +8,7 @@
 #   3. the check's own tests (make -C docs test), only when docs/tools/ differs from origin/main;
 #   4. machine/oo1_clock.h, backplane.inc's HZ and the machine file's clock lines agree (tools/check_clock.py).
 #
-# Needs cc65 (ca65, ld65) and Python 3.
+# Needs oocc (its ca65 and ld65: OOCC, or built at tools/oocc.pin by tools/oocc.sh) and Python 3.
 set -u
 root=$(cd "$(dirname "$0")/.." && pwd)
 build=$(mktemp -d "${TMPDIR:-/tmp}/oo1-check.XXXXXX")
