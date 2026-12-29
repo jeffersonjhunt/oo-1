@@ -77,7 +77,7 @@ bug: where they differ, fix the book.
 
 ## Building and checking
 
-- **The ROM:** `make -C backplane/bios` (cc65 and Python 3) gives `bios.rom`, `bios.rom.lbl`, `bios-even.rom` and
+- **The ROM:** `make -C backplane/bios` (oocc, at `tools/oocc.pin` or `OOCC`, and Python 3) gives `bios.rom`, `bios.rom.lbl`, `bios-even.rom` and
   `bios-odd.rom`; `BUILD=dir` builds out of the tree, and `make -C backplane/bios check` compares them with
   [release/1.0/SHA256SUMS](release/1.0/SHA256SUMS). A change to the ROM changes those sums: that is a new
   release, the owner's to name.

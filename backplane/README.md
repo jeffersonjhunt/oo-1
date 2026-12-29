@@ -7,7 +7,7 @@ hardware exists it runs in the emulator ([ooe-6502](https://github.com/jefferson
 
 ## bios/ ##
 
-A minimal BIOS, built with cc65 (`make -C bios`). `bios.rom` is the whole
+A minimal BIOS, built with oocc's ca65 and ld65 (`make -C bios`). `bios.rom` is the whole
 512 KB of ROM A, ready for a programmer, with the BIOS in its top 16 KB.
 
 At reset the north bridge maps that block read-only at `$C000-$FFFF`
