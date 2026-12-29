@@ -44,7 +44,9 @@ tools/check.sh
 
 runs the four checks, and fails if any fails:
 
-- the ROM, built afresh, matches [`release/1.0/SHA256SUMS`](release/1.0/SHA256SUMS);
+- the ROM, built afresh, matches [`release/1.0/SHA256SUMS`](release/1.0/SHA256SUMS), and its labels
+  [`SHA256SUMS.oocc`](release/1.0/SHA256SUMS.oocc) (oocc's ld65 writes a macro's local names with `_` for 1.0's `-`;
+  every address is the same);
 - `make -C docs check`: the Technical Reference against `backplane.inc` and the BIOS sources it lists (and the
   check's own tests, `make -C docs test`, when the check has changed);
 - [`tools/check_clock.py`](tools/check_clock.py): `machine/oo1_clock.h`, `backplane.inc`'s `HZ` and the machine

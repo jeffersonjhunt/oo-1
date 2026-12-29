@@ -10,7 +10,7 @@
 #
 #   make            # bios.rom and bios.rom.lbl (labels for --symbols), bios-even.rom and bios-odd.rom
 #   make BUILD=dir  # the same, objects and images in dir (made if it isn't there), for a build out of the tree
-#   make check      # the images match ../../release/1.0/SHA256SUMS (the ROM as released at 1.0)
+#   make check      # the images match ../../release/1.0/SHA256SUMS (the ROM as released at 1.0), the labels SHA256SUMS.oocc
 #   make OOCC=dir   # with the oocc built in dir (its bin/ca65 and bin/ld65)
 #
 # The emulator (ooe-6502) runs it: emulator --machine ../../machine/backplane.machine bios.rom
@@ -38,6 +38,7 @@ B       = $(BUILD)
 ROM     = $(B)/bios.rom
 CHIPS   = $(B)/bios-even.rom $(B)/bios-odd.rom
 SUMS    = ../../release/1.0/SHA256SUMS
+LBLSUM  = ../../release/1.0/SHA256SUMS.oocc
 
 # Linked to a temporary file, then the flash's sums written (romsum.py), then renamed: a failed step leaves no bios.rom.
 # Then ROM A's two chips, a file each for a programmer: the even bytes and the odd (romsplit.py).
@@ -68,9 +69,12 @@ $(B)/hw22-%.o: $(OOHW)/%.s $(OOHW)/oohw.inc backplane.inc | $(B)
 $(B)/hw21-%.o: $(OOHW)/%.s $(OOHW)/oohw.inc backplane.inc | $(B)
 	$(CA65) $(AFLAGS) -I . -I $(OOHW) -D OOHW_ROM -D OOHW_BLK=21 $< -o $@
 
-# The sums are of the files' names alone, so they hold for any BUILD.
+# The sums are of the files' names alone, so they hold for any BUILD. The three images are checked against SUMS, the
+# 1.0 record, unchanged; bios.rom.lbl against LBLSUM (the owner, 2026-12-29, oo-1 issue 15): oocc's ld65 writes the
+# names ca65 makes for a macro's .LOCAL symbols with _ where 1.0's ld65 wrote - (cc65's dd27ec869, label names VICE
+# reads), every address and every other line the same.
 check: all
-	cd $(B) && sha256sum -c $(abspath $(SUMS))
+	cd $(B) && { grep -v ' bios\.rom\.lbl$$' $(abspath $(SUMS)); cat $(abspath $(LBLSUM)); } | sha256sum -c -
 
 splash:
 	$(MAKE) -C splash

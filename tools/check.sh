@@ -3,7 +3,7 @@
 #
 #   tools/check.sh
 #
-#   1. the ROM, built afresh out of the tree, matches release/1.0/SHA256SUMS (make -C backplane/bios check);
+#   1. the ROM, built afresh out of the tree, matches release/1.0/SHA256SUMS, its labels SHA256SUMS.oocc (make -C backplane/bios check);
 #   2. the Technical Reference against backplane.inc and the BIOS sources it lists (make -C docs check);
 #   3. the check's own tests (make -C docs test), only when docs/tools/ differs from origin/main;
 #   4. machine/oo1_clock.h, backplane.inc's HZ and the machine file's clock lines agree (tools/check_clock.py).
